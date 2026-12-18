@@ -652,10 +652,19 @@
   function gate() {
     let el = $("#ob"); if (!el) { el = document.createElement("div"); el.id = "ob"; document.body.appendChild(el); }
     el.className = "ob op gate"; $("#intro").hidden = true; $("#panel").hidden = true;
-    el.innerHTML = `<div class="gt"><div class="gt-logo">${LOGO}<span>HomeCrews</span></div><div class="gt-t">밤새도록 노세요.<br>귀가는 <b>홈크루즈</b>가 책임질게요</div>
+    el.innerHTML = `<div class="gt"><div class="gt-logo">${LOGO}<span>HomeCrews</span></div><div class="gt-t">밤새도록 노세요<br>귀가는 <b>홈크루즈</b>가 책임질게요</div>
       <button class="gt-go" id="gtGo">소리 켜고 시작하기</button><button class="gt-mute" id="gtMute">소리 없이 보기</button></div>`;
     const go = (mute) => { window.__mute = !!(mute); if (!mute) { AC(); bgmOn(); sfx("pop"); } hook(); };
     on("#gtGo", () => go(false)); on("#gtMute", () => go(true));
+  }
+  // 브라우저가 첫 터치 전 소리를 막으면: 오프닝 첫 화면만 띄우고, 화면을 누르는 순간 소리와 함께 시작
+  function hookReady() {
+    const c = AC(); if (!c || c.state === "running") return hook();
+    let el = $("#ob"); if (!el) { el = document.createElement("div"); el.id = "ob"; document.body.appendChild(el); }
+    el.className = "ob op tapw"; $("#intro").hidden = true; $("#panel").hidden = true;
+    el.innerHTML = `<div class="hk"><div class="hk-clock"><span>금요일 밤 · ${esc(HUB.area)}</span><b>${F(S.t)}</b></div><div class="tapw-h"><span class="tapw-dot"></span>화면을 누르면 시작해요</div></div>`;
+    const go = () => { removeEventListener("pointerdown", go, true); removeEventListener("keydown", go, true); AC(); hook(); };
+    addEventListener("pointerdown", go, true); addEventListener("keydown", go, true);
   }
   function hook() {
     const run = ++opRun, alive = () => run === opRun && !!$("#opS");
@@ -701,7 +710,7 @@
           // 4) 슬로건
           at(4500, () => {
             pg(3, 0); const pb = $(".hk-pg", el); if (pb) pb.style.cssText += ";transition:opacity .4s;opacity:0"; const c = $(".hk-clock", el); if (c) c.style.display = "none";
-            S0.innerHTML = `<div class="hv op-sl"><div class="op-lg">${LOGO}<b>HomeCrews</b></div><div class="op-t1">밤새도록 노세요.</div><div class="op-t2">귀가는 <b>홈크루즈</b>가 책임질게요</div></div>`;
+            S0.innerHTML = `<div class="hv op-sl"><div class="op-lg">${LOGO}<b>HomeCrews</b></div><div class="op-t1">밤새도록 노세요</div><div class="op-t2">귀가는 <b>홈크루즈</b>가 책임질게요</div></div>`;
             (() => { // 세 줄 가로 폭 맞춤: 아래 문장 폭에 위 두 줄을 맞춘다
               const t1 = $(".op-t1", S0), t2 = $(".op-t2", S0), lg = $(".op-lg", S0), b = lg && lg.querySelector("b"); if (!t1 || !t2 || !b) return;
               const W = t2.offsetWidth, fs = (e) => parseFloat(getComputedStyle(e).fontSize);
@@ -808,7 +817,7 @@
     const q = new URLSearchParams(location.search);
     if (q.get("tab")) S.tab = q.get("tab");
     tabs();
-    sndBtn(); if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "1") gate(); else hook(); }
+    sndBtn(); if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "1") gate(); else hookReady(); }
     window.TT = { setHome: (h) => { ME.home = h; RIDERS = genRiders(HUB, h); gCache = {}; S.slot = pickDefault(); const g = groupAt(S.slot); return [h, g.mySolo, g.mine, g.grp.length, F(g.t), g.grp.map((p) => p.home).join("/")]; }, pushShow, pushFeed, S, go, render, groupAt, profile, rideSim, itemSheet, tour, hook, landing, get ITEMS() { return ITEMS; }, get RIDERS() { return RIDERS; }, ME, map: () => map };
   });
   document.addEventListener("click", (e) => {
