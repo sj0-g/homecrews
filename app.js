@@ -239,9 +239,19 @@
     const P = LV.parties.slice().sort((a, b) => b.save - a.save).slice(0, 4), prev = LV.order || [];
     LV.order = P.map((x) => x.id);
     const up = (x, i) => { const j = prev.indexOf(x.id); return j > i ? '<i class="up">▲' + (j - i) + "</i>" : ""; };
-    box.innerHTML = P.map((x, i) => `<div class="lv-it${pop && x === LV.last ? " new" : ""}"><span class="avs">${x.avs.map((a) => `<img src="img/e/${a}.png" alt="">`).join("")}</span>
+    const old = {}; $$(".lv-it", box).forEach((e) => (old[e.dataset.id] = e.getBoundingClientRect().top));   // 순위 이동 애니메이션(FLIP)
+    box.innerHTML = P.map((x, i) => `<div class="lv-it${pop && x === LV.last ? " new" : ""}" data-id="${x.id}"><span class="avs">${x.avs.map((a) => `<img src="img/e/${a}.png" alt="">`).join("")}</span>
       <div class="tx"><b>${up(x, i)}${esc(x.home)} 방향 ${x.n}명 파티</b><span>${F(x.t)} 출발 · 1인 ${won(x.per)}</span></div>${i === 0 ? '<em class="rk">추천</em>' : `<em>${Date.now() - x.born < 4000 ? "방금" : Math.max(1, Math.round((Date.now() - x.born) / 20000)) + "분 전"}</em>`}</div>`).join("");
     const nEl = $("#lvN"); if (nEl) nEl.textContent = LV.n;
+    let moved = 0;
+    $$(".lv-it", box).forEach((e) => {
+      const o = old[e.dataset.id]; if (o == null) return; const d = o - e.getBoundingClientRect().top; if (Math.abs(d) < 2) return;
+      moved++; e.style.transition = "none"; e.style.transform = `translateY(${d}px)`; e.style.zIndex = d > 0 ? 2 : 1;
+      if (d > 0) e.classList.add("rise");
+      requestAnimationFrame(() => requestAnimationFrame(() => { e.style.transition = "transform .55s cubic-bezier(.2,.9,.25,1.15)"; e.style.transform = ""; }));
+      setTimeout(() => { e.classList.remove("rise"); e.style.zIndex = ""; }, 900);
+    });
+    if (moved && !pop) sfx("whoosh");
   }
   function liveTick() {
     if (!map || S.tab !== "ride" || S.joined || (S.rstep || 1) > 1) return;

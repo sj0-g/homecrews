@@ -1061,3 +1061,7 @@ body.dark .btn.p{background:#3182F6}body.dark .btn.p:hover{background:#4593FC}
 .tapw-dot{width:10px;height:10px;border-radius:50%;background:#FFD43B;box-shadow:0 0 0 0 rgba(255,212,59,.6);animation:tapD 1.6s ease-out infinite}
 @keyframes tapP{50%{opacity:.55}}
 @keyframes tapD{0%{box-shadow:0 0 0 0 rgba(255,212,59,.55)}100%{box-shadow:0 0 0 14px rgba(255,212,59,0)}}
+.prof .pav{display:flex!important;align-items:center;justify-content:center;padding:0}.prof .pav img{display:block;margin:0}
+
+.lv-it{position:relative;will-change:transform}
+.lv-it.rise{box-shadow:0 0 0 2px #FFD43B inset,0 8px 22px rgba(255,212,59,.25)}
