@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>홈크루즈 · 같이 탈 택시와 머물 가게를 잇는 밤</title>
+<meta name="description" content="같은 방향 이용객의 택시 동승을 묶고, 출발 전까지 근처 가게의 빈 방·빈 테이블을 연결하는 야간 상권 서비스. 서울 열린데이터광장 상권 자료 기반.">
+<meta name="theme-color" content="#17171C">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+<link rel="stylesheet" href="style.css?v=1797611097">
+</head>
+<body class="dark">
+<div id="map" aria-label="홈크루즈 지도"></div>
+
+<aside class="panel" id="panel">
+  <button class="grab" id="grab" aria-label="패널 크기 바꾸기"><i></i></button>
+  <header class="ph">
+    <div class="logo"><svg aria-hidden="true" viewBox="0 0 512 512"><rect width="512" height="512" rx="124" fill="#3182F6"/><g transform="translate(0 -18)"><path d="M150 392 V250 L256 156 L362 250 V300" fill="none" stroke="#fff" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><circle cx="362" cy="380" r="30" fill="#FFD43B"/></g></svg><span>홈크루즈</span></div>
+    <div class="hright"><span class="hmeta" id="hmeta"></span><button class="hbtn" id="meB">내 프로필</button></div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <div class="body" id="body"><div class="loading">서울의 밤을 불러오고 있어요</div></div>
+  <div class="cta" id="cta" hidden></div>
+</aside>
+
+<div class="seoul" id="seoul"><img src="img/seoul_logo.svg" alt=""><span>서울특별시</span></div>
+
+<div class="toast" id="toast" hidden></div>
+<div class="intro" id="intro" hidden></div>
+<div class="modal" id="modal" hidden></div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="roads_seed.js?v=1"></script>
+<script src="engine.js?v=1797611097"></script>
+<script src="app.js?v=1797611097"></script>
+</body>
+</html>

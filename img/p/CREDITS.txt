@@ -1,0 +1,21 @@
+홈크루즈 시연 사진 출처 (가게 실제 사진이 아닌 메뉴·분위기 예시)
+
+oden_c5.jpg: LinasD · CC BY-SA 4.0 · https://commons.wikimedia.org/wiki/File:Seoul_street_food_2011_march_20.jpg
+cocktail_c1.jpg: Scott Veg · CC BY 2.0 · https://commons.wikimedia.org/wiki/File:Gin_Rickey.jpg
+cocktail_o0.jpg: goodiesfirst · by 2.0 · https://www.flickr.com/photos/49215102@N00/2758896922
+chicken_o2.jpg: arnold | inuyaki · by 2.0 · https://www.flickr.com/photos/58819758@N00/1435410013
+chicken_o3.jpg: arnold | inuyaki · by 2.0 · https://www.flickr.com/photos/58819758@N00/3915085373
+beer_o1.jpg: Vox Efx · by 2.0 · https://www.flickr.com/photos/39096030@N00/2559311106
+beer_o2.jpg: Bernt Rostad · by 2.0 · https://www.flickr.com/photos/67975030@N00/9787410714
+cheers_o0.jpg: gemma.amor · by 2.0 · https://www.flickr.com/photos/21763895@N05/2107941577
+cheers_o2.jpg: jenny downing · by 2.0 · https://www.flickr.com/photos/7941044@N06/3990391143
+sake_o0.jpg: *_* · by 2.0 · https://www.flickr.com/photos/22539273@N00/48445590612
+sake_o1.jpg: *_* · by 2.0 · https://www.flickr.com/photos/22539273@N00/29700230540
+wine_o2.jpg: TheBusyBrain · by 2.0 · https://www.flickr.com/photos/26176646@N04/2857498721
+cake_o0.jpg: 작자 미상 · cc0 1.0 · https://www.rawpixel.com/image/5907068/photo-image-background-public-domain-pink
+cake_o6.jpg: Dennis Wong · by 2.0 · https://www.flickr.com/photos/97247234@N00/5354498813
+coffee_o3.jpg: Joanna Bourne · by 2.0 · https://www.flickr.com/photos/66992990@N00/8381412852
+coffee_o1.jpg: Stephan Rosger · by 2.0 · https://www.flickr.com/photos/56183874@N08/6287147411
+mic_o0.jpg: Kevin.Qiu · by 2.0 · https://www.flickr.com/photos/8629290@N04/3727476753
+
+# 2026-12-19 교체: *_ai.jpg 는 메뉴 예시용 생성 이미지(실제 가게 사진 아님). 원본 build/src/food_ai/

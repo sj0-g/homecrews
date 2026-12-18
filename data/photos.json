@@ -1,0 +1,56 @@
+{
+ "종로3가": {
+  "file": "img/place/jongno3ga.jpg",
+  "credit": "S h y numis",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Ikseon-dong_%EC%9D%B5%EC%84%A0%EB%8F%99_October_1_2020_10.jpg"
+ },
+ "을지로입구": {
+  "file": "img/place/euljiroipgu.jpg",
+  "credit": "서울연구원",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Night_view_of_Euljiro_1-ga_intersection_and_the_Sogong-dong_Lotte_town.jpg"
+ },
+ "신당": {
+  "file": "img/place/sindang.jpg",
+  "credit": "서울연구원",
+  "license": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Sindang-dong_Tteokbokki_town_in_2020.jpg"
+ },
+ "홍대입구": {
+  "file": "img/place/hongdae.jpg",
+  "credit": "Ken Eckert",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hongdae_Party_District_at_Night,_Seoul.jpg"
+ },
+ "강남": {
+  "file": "img/place/gangnam.jpg",
+  "credit": "*Youngjin",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Night_view_at_Gangnam_station_bus_stop_20251024.jpg"
+ },
+ "성수": {
+  "file": "img/place/seongsu.jpg",
+  "credit": "CartoonChess",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Seongsu-dong_storefronts.jpg"
+ },
+ "명동": {
+  "file": "img/place/myeongdong.jpg",
+  "credit": "Christian Bolz (크리스티안 볼츠)",
+  "license": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Myeongdong_at_night.jpg"
+ },
+ "동대문역사문화공원": {
+  "file": "img/place/ddp.jpg",
+  "credit": "Eugene Lim",
+  "license": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dongdaemun_Design_Plaza_at_night,_Seoul,_Korea.jpg"
+ },
+ "혜화": {
+  "file": "img/place/hyehwa.jpg",
+  "credit": "Gipe0001",
+  "license": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Seoul_daehangno.JPG"
+ }
+}

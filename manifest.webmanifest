@@ -1,0 +1,17 @@
+{
+  "name": "홈크루즈",
+  "short_name": "홈크루즈",
+  "description": "같은 방향 사람과 택시를 같이 타고, 출발 전까지 근처 가게에서 머물 수 있게 이어 줍니다.",
+  "lang": "ko",
+  "start_url": "./?intro=0",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0E1A",
+  "theme_color": "#0B0E1A",
+  "icons": [
+    { "src": "img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
