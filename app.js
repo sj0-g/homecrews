@@ -657,8 +657,8 @@
       const wide = innerWidth > 900, pd = 8, pv = 3, x = r.left - pd, y = r.top - pv, w = r.right - r.left + pd * 2, h = r.bottom - r.top + pv * 2, tw = Math.min(320, innerWidth - 24);
       const lx = Math.max(12, Math.min(innerWidth - tw - 12, r.left));
       const pos = wide && r.right + tw + 40 < innerWidth ? `left:${r.right + 24}px;top:${Math.max(16, Math.min(innerHeight - 240, y))}px` : y > innerHeight / 2 ? `left:${lx}px;bottom:${innerHeight - y + 14}px` : `left:${lx}px;top:${y + h + 14}px`;
-      el.innerHTML = `<div class="tour-hole" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div><div class="tour-tip" style="width:${tw}px;${pos}"><div class="tstep">${i + 1} / ${TOUR.length}</div><b>${tt}</b><p>${tx}</p><div class="tbt"><button class="btn" id="tourX">건너뛰기</button><button class="btn p" id="tourN">${i + 1 < TOUR.length ? "다음" : "시작하기"}</button></div></div><button class="tour-stop" id="tourX2">설명 그만 보기</button>`;
-      on("#tourX", endTour); on("#tourX2", endTour); on("#tourN", () => tour(i + 1)); say("u" + (TOUR.indexOf(TOUR[i]) + 1)); sfx("tick");
+      el.innerHTML = `<div class="tour-hole" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px"></div><div class="tour-tip" style="width:${tw}px;${pos}"><div class="tstep">${i + 1} / ${TOUR.length}</div><b>${tt}</b><p>${tx}</p><div class="tbt"><button class="btn" id="tourX">건너뛰기</button><button class="btn p" id="tourN">${i + 1 < TOUR.length ? "다음" : "시작하기"}</button></div></div>`;
+      on("#tourX", endTour); on("#tourN", () => tour(i + 1)); say("u" + (TOUR.indexOf(TOUR[i]) + 1)); sfx("tick");
     }, 120);
   }
 
