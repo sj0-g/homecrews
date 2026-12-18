@@ -47,28 +47,28 @@
   const SHOP = (o) => Object.assign(o, { dlat: o.lat - HUB.lat, dlon: o.lon - HUB.lon, walk: Math.max(1, Math.round((Engine0.km(HUB, o) * 1000 * 1.3) / 70)) });
   const Engine0 = window.SeoulEngine;
   const HONGDAE = [
-    SHOP({ id: "i1", ic: "oden", cat: "주점", shop: "생마차", title: "4인 테이블", sub: "어묵탕과 소주 한 병", lat: 37.55663, lon: 126.92594, open: T(0, 0), close: T(2, 30), hours: "", use: 30, price: 17000, ride: 1000, was: 18000, left: 3, unit: "테이블" }),
-    SHOP({ id: "i2", ic: "cocktail", cat: "주점", shop: "Ppakkitto", title: "바 좌석 2자리", sub: "하이볼 두 잔", lat: 37.55635, lon: 126.92686, open: T(0, 0), close: T(2, 0), hours: "18:00~02:00 영업", use: 30, price: 16000, perk: "감자튀김 서비스", ride: 1000, was: 16000, left: 2, unit: "자리" }),
-    SHOP({ id: "i3", ic: "chicken", cat: "주점", shop: "생활맥주", title: "4인 테이블", sub: "후라이드 반 마리", lat: 37.5577, lon: 126.92302, open: T(0, 0), close: T(2, 30), hours: "", use: 30, price: 18000, ride: 1000, was: 19000, left: 4, unit: "테이블" }),
+    SHOP({ id: "i1", ic: "oden", cat: "주점", shop: "생마차", title: "4인 테이블", sub: "어묵탕과 소주 한 병", lat: 37.55663, lon: 126.92594, open: T(0, 0), close: T(2, 30), hours: "", use: 30, price: 17000, was: 18000, left: 3, unit: "테이블" }),
+    SHOP({ id: "i2", ic: "cocktail", cat: "주점", shop: "Ppakkitto", title: "바 좌석 2자리", sub: "하이볼 두 잔", lat: 37.55635, lon: 126.92686, open: T(0, 0), close: T(2, 0), hours: "18:00~02:00 영업", use: 30, price: 16000, perk: "감자튀김 서비스", was: 16000, left: 2, unit: "자리" }),
+    SHOP({ id: "i3", ic: "chicken", cat: "주점", shop: "생활맥주", title: "4인 테이블", sub: "후라이드 반 마리", lat: 37.5577, lon: 126.92302, open: T(0, 0), close: T(2, 30), hours: "", use: 30, price: 18000, was: 19000, left: 4, unit: "테이블" }),
     SHOP({ id: "i4", ic: "cake", cat: "카페", shop: "할리스커피", title: "좌석과 음료", sub: "남은 디저트 하나", lat: 37.55619, lon: 126.92237, open: T(0, 0), close: T(1, 0), hours: "금·토 08:00~01:00 영업", use: 30, price: 6000, was: 6500, left: 8, unit: "자리" }),
     SHOP({ id: "i5", ic: "coffee", cat: "카페", shop: "Media Cafe Hu", title: "콘센트 좌석과 음료", sub: "충전하며 쉬기", lat: 37.5578, lon: 126.92439, open: T(0, 0), close: T(5, 30), hours: "24시간 영업", use: 30, price: 7000, perk: "보조배터리 무료 대여", was: 7000, left: 6, unit: "자리" }),
-    SHOP({ id: "i7", ic: "mic", cat: "노래방", shop: "수노래방 1인전용 홍대점", title: "1인실 40분", sub: "혼자 부르기 좋은 방", lat: 37.5509703, lon: 126.9205279, open: T(0, 0), close: T(3, 0), hours: "", use: 40, price: 8000, perk: "10분 더", ride: 1000, was: 8000, left: 3, unit: "방" }),
+    SHOP({ id: "i7", ic: "mic", cat: "노래방", shop: "수노래방 1인전용 홍대점", title: "1인실 40분", sub: "혼자 부르기 좋은 방", lat: 37.5509703, lon: 126.9205279, open: T(0, 0), close: T(3, 0), hours: "", use: 40, price: 8000, perk: "10분 더", was: 8000, left: 3, unit: "방" }),
     SHOP({ id: "i8", ic: "joystick", cat: "오락실", shop: "짱오락실", title: "코인 20개", sub: "펌프·리듬게임 포함", lat: 37.5512625, lon: 126.9211222, open: T(0, 0), close: T(3, 0), hours: "", use: 30, price: 10000, perk: "코인 2개 더", was: 10000, left: 10, unit: "묶음" }),
     SHOP({ id: "i6", ic: "bed", cat: "카페", shop: "Media Cafe Hu", title: "첫차까지 좌석", sub: "동승이 안 잡힐 때", lat: 37.5578, lon: 126.92439, open: T(1, 0), close: T(5, 30), hours: "24시간 영업", use: 240, price: 11000, was: 12000, left: 4, unit: "자리", late: true }),
   ];
   // 다른 상권: OpenStreetMap에서 받은 실제 주점·24시간 카페(data/shops.json)에 예시 할인을 붙인다
   const OFFER = [
-    { title: "4인 테이블", sub: "오늘의 안주", price: 17000, ride: 1000, was: 18000, unit: "테이블", left: 3 },
-    { title: "바 좌석 2자리", sub: "하이볼 두 잔", price: 16000, perk: "마른안주 서비스", ride: 1000, was: 16000, unit: "자리", left: 2 },
-    { title: "4인 테이블", sub: "세트 안주", price: 18000, ride: 1000, was: 19000, unit: "테이블", left: 4 },
-    { title: "2인 테이블", sub: "오늘의 안주", price: 14000, ride: 1000, was: 15000, unit: "테이블", left: 2 },
+    { title: "4인 테이블", sub: "오늘의 안주", price: 17000, was: 18000, unit: "테이블", left: 3 },
+    { title: "바 좌석 2자리", sub: "하이볼 두 잔", price: 16000, perk: "마른안주 서비스", was: 16000, unit: "자리", left: 2 },
+    { title: "4인 테이블", sub: "세트 안주", price: 18000, was: 19000, unit: "테이블", left: 4 },
+    { title: "2인 테이블", sub: "오늘의 안주", price: 14000, was: 15000, unit: "테이블", left: 2 },
   ];
   const PH = {"oden": ["oden_ai.jpg"], "cocktail": ["cocktail_ai.jpg"], "chicken": ["chicken_ai.jpg", "chicken2_ai.jpg"], "beer": ["beer2_ai.jpg"], "cheers": ["beer_ai.jpg"], "sake": ["sake_ai.jpg"], "wine": ["wine_ai.jpg"], "cake": ["cake_ai.jpg"], "coffee": ["coffee_ai.jpg"], "mic": ["mic_o0.jpg"], "joystick": ["joystick_icon.jpg"], "pc": ["pc_icon.jpg"], "bowling": ["bowling_icon.jpg"], "puzzle": ["puzzle_icon.jpg"], "spa": ["spa_icon.jpg"], "bed": ["bed_icon.jpg"], "bowl": ["tteok_ai.jpg"]};
   const phOf = (it, k) => { const a = PH[it.ic] || PH.beer; return "img/p/" + a[(k || 0) % a.length]; };
   const MSUB = { oden: "어묵탕과 소주 한 병", cocktail: "하이볼 두 잔", chicken: "후라이드 반 마리", beer: "생맥주 2잔과 감자튀김", cheers: "생맥주 두 잔", sake: "꼬치 모둠", wine: "하우스 와인 한 잔" };
   const kHours = (h) => (h || "").replace(/Mo-Su |Mo-Su,PH /g, "매일 ").replace(/(\d\d:\d\d)-(\d\d:\d\d)/g, "$1~$2").replace(/^24\/7$/, "24시간");
   const FUNOFFER = {
-    노래방: { ic: "mic", title: "40분 이용", sub: "40분 이용", price: 12000, perk: "10분 더", ride: 1000, was: 12000, unit: "방", left: 3, use: 40 },
+    노래방: { ic: "mic", title: "40분 이용", sub: "40분 이용", price: 12000, perk: "10분 더", was: 12000, unit: "방", left: 3, use: 40 },
     PC방: { ic: "pc", title: "1시간 이용", sub: "자리 바로 안내", price: 4500, perk: "음료 하나", was: 4500, unit: "자리", left: 8, use: 50 },
     오락실: { ic: "joystick", title: "코인 20개", sub: "리듬게임 포함", price: 10000, perk: "코인 2개 더", was: 10000, unit: "묶음", left: 10, use: 30 },
     볼링장: { ic: "bowling", title: "1게임과 신발", sub: "2명부터", price: 8500, was: 9000, unit: "레인", left: 2, use: 40 },
@@ -112,7 +112,7 @@
   }
 
   /* ---------- 상태 ---------- */
-  const S = { rstep: 1, rAnim: true, t: T(1, 20), tab: "ride", slot: null, joined: false, plan: [], filter: "전체", added: [], ownerCat: "노래방", ownerN: 3, ownerOff: 10, ownerRide: 1000, rideBack: 0, posted: false };
+  const S = { rstep: 1, rAnim: true, t: T(1, 20), tab: "ride", slot: null, joined: false, plan: [], filter: "전체", added: [], ownerCat: "노래방", ownerN: 3, ownerOff: 10, ownerRide: 0, rideBack: 0, posted: false };
   let eng = null, map = null, Engine = null;
   const D = {}, LY = {};
 
@@ -347,7 +347,6 @@
       <div class="form">
         <div class="fr"><span>남는 ${base.unit}</span><div class="step"><button data-d="-1" aria-label="빼기">−</button><b>${S.ownerN}</b><button data-d="1" aria-label="더하기">+</button></div></div>
         <div class="fr"><span>할인</span><div class="seg">${[5, 10, 15].map((p) => `<button class="${S.ownerOff === p ? "on" : ""}" data-p="${p}">${p}%</button>`).join("")}</div></div>
-        <div class="fr"><span>손님 택시비 대신 내기</span><div class="seg">${[0, 1000].map((v) => `<button class="${S.ownerRide === v ? "on" : ""}" data-r="${v}">${v ? won(v) : "안 함"}</button>`).join("")}</div></div>
         <div class="fr"><span>파는 값</span><b>${won(price)} <s>${won(base.was)}</s></b></div>
         <div class="fr"><span>예상 판매</span><b>${sell}${base.unit} · ${won(sell * price)}</b></div>
       </div>
@@ -471,7 +470,7 @@
   const fadeOut = (a) => { const v0 = a.volume, t0 = performance.now(); (function f(now) { const r = Math.max(0, Math.min(1, (now - t0) / 350)); a.volume = Math.max(0, Math.min(1, v0 * (1 - r))); if (r < 1) requestAnimationFrame(f); else a.pause(); })(t0); };
   // 배경음악: 잔잔하게 반복, 내레이션 중엔 낮춘다
   let bgm = null, bgT = 0;
-  const BG_HI = 0.16, BG_LO = 0.06;
+  const BG_HI = 0.09, BG_LO = 0.035;
   function bgVol(v) { if (!bgm) return; cancelAnimationFrame(bgT); const v0 = bgm.volume, t0 = performance.now(); (function f(now) { const r = Math.max(0, Math.min(1, (now - t0) / 600)); bgm.volume = Math.max(0, Math.min(1, v0 + (v - v0) * r)); if (r < 1) bgT = requestAnimationFrame(f); })(t0); }
   function bgmOn() {
     if (isMuted()) return;
@@ -531,7 +530,6 @@
     [".cmp2", null, "혼자보다 얼마나 덜 내는지", "홈크루즈가 같은 방향 사람을 이어 주면, 혼자 탈 요금의 3분의 1 남짓만 내요.", tPre("ride", 2)],
     ["#modal .mb", null, "크루는 프로필과 후기로 확인해요", "같이 탈 사람을 누르면 나이대·본인 인증·노쇼 횟수와 별점 후기가 보여요.", () => { tPre("ride", 2)(); const g = groupAt(S.slot || mySlots()[0]), p = g.ord.find((x) => x !== ME); if (p) profile(p); }],
     [".feat", null, "출발 전까지 머물 곳", "출발 시각 전에 끝나고 걸어서 갈 수 있는 가게만, 혜택과 함께 보여 드려요.", tPre("deal")],
-    [".feat .rideb", null, "사장님께서 택시비 1,000원을 내 주세요", "이 가게에서 결제하면 동승 택시비 1,000원을 사장님이 대신 내요. 내 요금에서 바로 빠져요.", tPre("deal")],
     ["#body .hero", null, "사장님은 남는 자리에 혜택을 걸어요", "출발을 기다리는 사람이 몇 명인지 보고, 남는 방과 테이블에 혜택을 올려요.", tPre("owner")],
   ];
   function tour(i) {
@@ -629,13 +627,13 @@
         // 3) 기다리는 동안 근처 빈자리
         at(4200, () => {
           if (!m.length) return done();
-          const a2 = $("#opT"); if (a2) a2.textContent = F(S.t); pg(2, 6000); say("h3"); sfx("whoosh"); m.forEach((_, k) => at((0.5 + k * 0.35) * 1000, () => sfx("tick")));
+          const a2 = $("#opT"); if (a2) a2.textContent = F(S.t); pg(2, 4500); say("h3"); sfx("whoosh"); m.forEach((_, k) => at((0.5 + k * 0.35) * 1000, () => sfx("tick")));
           const rows = m.map((it, k) => `<div class="hv-r" style="--d:${(0.5 + k * 0.35).toFixed(2)}s"><div class="ics"><img src="img/e/${it.ic}.png" alt=""></div><div class="nm"><b>${esc(it.shop)}</b><span>도보 ${it.walk}분 · ${esc(it.title)}</span></div><div class="pr"><s>${won(it.was)}</s><b>${won(it.price)}</b></div></div>`).join("");
           S0.innerHTML = `<div class="hv hkC"><div class="hk-k2">출발까지 ${dur(g.t - S.t)}</div><div class="hv-h">근처에서 머물 곳</div><div class="hv-rows">${rows}</div>
-            <div class="hv-sum" style="animation-delay:${(0.8 + m.length * 0.35).toFixed(2)}s">결제하면 택시비 <b>1,000원</b>은 사장님이 내요</div></div>`;
+            <div class="hv-sum" style="animation-delay:${(0.8 + m.length * 0.35).toFixed(2)}s">걸어서 <b>2~4분</b>, 출발 전에 끝나는 곳만</div></div>`;
           at((0.85 + m.length * 0.35) * 1000, () => { shake(); sfx("coin"); });
           // 4) 슬로건
-          at(6000, () => {
+          at(4500, () => {
             pg(3, 0); const pb = $(".hk-pg", el); if (pb) pb.style.cssText += ";transition:opacity .4s;opacity:0"; const c = $(".hk-clock", el); if (c) c.style.display = "none";
             S0.innerHTML = `<div class="hv op-sl"><div class="op-lg">${LOGO}<b>HomeCrews</b></div><div class="op-t1">밤새도록 노세요.</div><div class="op-t2">귀가는 <b>홈크루즈</b>가 책임질게요</div></div>`;
             (() => { // 세 줄 가로 폭 맞춤: 아래 문장 폭에 위 두 줄을 맞춘다
