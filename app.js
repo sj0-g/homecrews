@@ -159,7 +159,7 @@
     map = L.map("map", { zoomControl: false, zoomSnap: 0.25, zoomDelta: 0.5, minZoom: 9, maxZoom: 18 }).setView([HUB.lat, HUB.lon], 13);
     L.control.zoom({ position: "bottomright" }).addTo(map);
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> 기여자', maxZoom: 19, keepBuffer: 4 }).addTo(map);
-    ["route", "riders", "items", "hub", "car"].forEach((k) => (LY[k] = L.layerGroup().addTo(map)));
+    ["live", "route", "riders", "items", "hub", "car"].forEach((k) => (LY[k] = L.layerGroup().addTo(map)));
     drawHub();
   }
   function drawHub() { LY.hub.clearLayers(); L.marker([HUB.lat, HUB.lon], { icon: L.divIcon({ className: "", html: `<div class="hubm"><i></i><b>동승 거점</b><span>${HUB.short}</span></div>`, iconSize: [0, 0] }), zIndexOffset: 1000 }).addTo(LY.hub); }
@@ -205,6 +205,58 @@
     });
   }
 
+  /* ---------- 실시간: 반경 안의 귀가 요청과 파티 ---------- */
+  const AVS = ["a_panda", "a_fox", "a_cat", "a_dog", "a_bear", "a_koala", "a_tiger", "a_rabbit"];
+  const LV = { on: false, timer: 0, n: 23, dots: [], parties: [], k: 0, circ: null };
+  const lvDirs = () => { const c = (eng.names || []).filter((n) => eng.st[n] && Engine.km(HUB, eng.st[n]) > 4 && Engine.km(HUB, eng.st[n]) < 16); return c.length ? c : [ME.home]; };
+  function lvParty() {
+    const ds = lvDirs(); let home, t, n = 2 + (LV.k % 2), tries = 0;
+    do { home = tries === 0 && LV.k % 4 === 0 ? ME.home : ds[(LV.k * 7 + 3 + tries * 11) % ds.length]; t = SLOTS[(LV.k + 1 + tries) % SLOTS.length]; tries++; }
+    while (tries < 12 && LV.parties.some((x) => x.home === home && x.t === t));
+    const solo = Engine.taxiFare(eng.road(HUB, eng.st[home]).km, t, 0).fare, per = Math.round((solo * 1.18) / n / 10) * 10;
+    const avs = []; for (let i = 0; i < n; i++) avs.push(AVS[(LV.k * 3 + i * 5) % AVS.length]);
+    return { id: "p" + LV.k++, home, n, t, per, avs, save: solo - per, born: Date.now() };
+  }
+  function lvDot() {
+    const a = Math.random() * Math.PI * 2, r = 0.25 + Math.random() * 0.7, R = 0.0072;
+    const lat = HUB.lat + Math.sin(a) * r * R, lon = HUB.lon + (Math.cos(a) * r * R) / Math.cos((HUB.lat * Math.PI) / 180);
+    const av = AVS[(LV.k + LV.dots.length * 3) % AVS.length], ds = lvDirs(), dir = ds[Math.floor(Math.random() * ds.length)];
+    const m = L.marker([lat, lon], { icon: L.divIcon({ className: "", html: `<div class="lvd"><img src="img/e/${av}.png" alt=""><b>${esc(dir)} 방향</b></div>`, iconSize: [0, 0] }), interactive: false }).addTo(LY.live);
+    LV.dots.push({ m, lat, lon }); if (LV.dots.length > 12) { const o = LV.dots.shift(); LY.live.removeLayer(o.m); }
+  }
+  function lvMatch() {
+    if (LV.dots.length < 3) return;
+    const g = LV.dots.splice(Math.max(0, LV.dots.length - 3 - Math.floor(Math.random() * 3)), 3), lines = [];
+    g.forEach((d) => { lines.push(L.polyline([[d.lat, d.lon], [HUB.lat, HUB.lon]], { color: "#FFD43B", weight: 2.5, opacity: 0.9, className: "lvln" }).addTo(LY.live)); d.m.getElement() && d.m.getElement().firstChild.classList.add("hit"); });
+    setTimeout(() => { g.forEach((d) => LY.live.removeLayer(d.m)); lines.forEach((l) => LY.live.removeLayer(l)); }, 1600);
+  }
+  function lvFeed(pop) {
+    const box = $("#lvFeed"); if (!box) return;
+    const P = LV.parties.slice().sort((a, b) => b.save - a.save).slice(0, 4), prev = LV.order || [];
+    LV.order = P.map((x) => x.id);
+    const up = (x, i) => { const j = prev.indexOf(x.id); return j > i ? '<i class="up">▲' + (j - i) + "</i>" : ""; };
+    box.innerHTML = P.map((x, i) => `<div class="lv-it${pop && x === LV.last ? " new" : ""}"><span class="avs">${x.avs.map((a) => `<img src="img/e/${a}.png" alt="">`).join("")}</span>
+      <div class="tx"><b>${up(x, i)}${esc(x.home)} 방향 ${x.n}명 파티</b><span>${F(x.t)} 출발 · 1인 ${won(x.per)}</span></div>${i === 0 ? '<em class="rk">추천</em>' : `<em>${Date.now() - x.born < 4000 ? "방금" : Math.max(1, Math.round((Date.now() - x.born) / 20000)) + "분 전"}</em>`}</div>`).join("");
+    const nEl = $("#lvN"); if (nEl) nEl.textContent = LV.n;
+  }
+  function liveTick() {
+    if (!map || S.tab !== "ride") return;
+    lvDot(); LV.n = Math.max(15, Math.min(48, LV.n + (Math.random() < 0.65 ? 1 : -1)));
+    if (LV.k % 2 === 0 && $("#lvFeed")) { LV.last = lvParty(); LV.parties.push(LV.last); if (LV.parties.length > 8) LV.parties.shift(); lvFeed(true); sfx("ting"); }
+    else {   // 기존 파티에 한 명이 더 붙으면 1인 요금이 내려가고 순위가 바뀐다
+      const q = LV.parties.filter((x) => x.n < 3); LV.k++;
+      if (q.length && $("#lvFeed")) { const x = q[Math.floor(Math.random() * q.length)]; x.per = Math.round((x.per * x.n) / (x.n + 1) / 10) * 10; x.save += x.per; x.n++; x.avs.push(AVS[(LV.k * 5) % AVS.length]); x.born = Date.now(); LV.last = x; lvFeed(true); }
+      else lvFeed(false);
+    }
+    if (LV.k % 3 === 0) lvMatch();
+  }
+  function liveOn() {
+    if (!LV.circ) LV.circ = L.circle([HUB.lat, HUB.lon], { radius: 800, color: "#3182F6", weight: 1.5, opacity: 0.55, fillColor: "#3182F6", fillOpacity: 0.07, className: "lvc", interactive: false }).addTo(LY.live);
+    if (!LV.parties.length) for (let i = 0; i < 3; i++) LV.parties.push(lvParty());
+    if (!LV.dots.length) for (let i = 0; i < 6; i++) lvDot();
+    if (!LV.timer) LV.timer = setInterval(liveTick, 2300);
+  }
+
   /* ---------- 패널 ---------- */
   const TABS = [["ride", "동승"], ["deal", "머물 곳"], ["owner", "사장님"]];
   function tabs() {
@@ -234,10 +286,13 @@
     }).join("");
     if (step === 1) {
       body.innerHTML = `${bar}<div class="qh${R()}"><div class="ey">${esc(HUB.name)} · ${esc(ME.home)} 방향</div><div class="h1">몇 시에 출발할까요?</div><p class="lead">지금 혼자 타면 <b>${won(solo)}</b>이에요.</p></div>
+        <div class="live${R()}"><div class="lv-hd"><i class="lvdot"></i><span>실시간 · 반경 800m에서 <b id="lvN">${LV.n}</b>명이 귀가 요청 중</span></div><div class="lv-feed" id="lvFeed"></div>
+          <button class="lv-now" id="rNow">지금 바로 매칭</button></div>
         ${gs.map((x) => `<button class="opt slot2${x.t === g.t ? " on" : ""}${R()}" data-t="${x.t}"><div class="sl"><b>${F(x.t)}</b><span>${dur(x.t - S.t)} 뒤 · ${x.grp.length > 1 ? x.grp.length + "명" : "아직 혼자"}</span></div>
           <div class="sr">${x === cheapest && x.grp.length > 1 ? '<span class="tag g">가장 싸요</span>' : ""}<em>1인 ${won(x.mine)}</em></div></button>`).join("")}
         <p class="rnote${R()}">새벽 2시가 지나면 할증이 40%에서 20%로 내려가요.</p>`;
       cta(`<button class="btn p" id="rNext">${F(g.t)} 크루 보기</button>`);
+      liveOn(); lvFeed(false);
     } else if (step === 2) {
       const save = solo - g.mine;
       body.innerHTML = `${bar}<button class="bk${R()}" id="rPrev">시각 다시 고르기</button>
@@ -259,12 +314,22 @@
     $$(".mt", body).forEach((b) => b.addEventListener("click", () => itemSheet(allItems().find((x) => x.id === b.dataset.id))));
     const toStep = (n) => { S.rstep = n; S.rAnim = true; render(false); $("#body").scrollTop = 0; };
     on("#rNext", () => toStep(2)); on("#rPrev", () => toStep(1)); on("#rPrev2", () => toStep(1));
+    on("#rNow", () => {
+      const b = $("#rNow"); if (!b || b.disabled) return; b.disabled = true; b.innerHTML = '<span class="spin"></span>같은 방향 찾는 중'; sfx("whoosh");
+      for (let i = 0; i < 3; i++) setTimeout(() => { lvDot(); sfx("ting"); }, 300 + i * 450);
+      setTimeout(() => { const best = groupAt(pickDefault()); S.slot = best.t; lvMatch(); sfx("coin");
+        toast("실시간 매칭 완료", `${best.grp.length - 1}명과 이어졌어요 · ${F(best.t)} 출발 · 1인 ${won(best.mine)}`, true); toStep(2); }, 1900);
+    });
     on("#join", () => { S.joined = true; S.rAnim = true; sfx("pop"); toast(`${F(g.t)} 동승을 신청했어요`, `${g.grp.length}명이 모두 수락하면 확정돼요.`, true); render(false); $("#body").scrollTop = 0; });
     on("#cancel", () => { S.joined = false; S.plan = []; S.rstep = 1; S.rAnim = true; render(false); });
     on("#toDeal", () => go("deal"));
     drawItems(matchItems(g.t));
-    const pts = drawRide(g, S.joined);
-    if (move) fit(pts, 13);
+    const pts = drawRide(g, S.joined, step === 1);
+    if (move || S.fitStep !== (step === 1)) {   // 1단계는 반경 안 요청이 보이게 가까이, 크루를 고른 뒤엔 경로 전체
+      S.fitStep = step === 1;
+      if (step === 1) { const dy = 0.0085, dx = dy / Math.cos((HUB.lat * Math.PI) / 180); fit([[HUB.lat - dy, HUB.lon - dx], [HUB.lat + dy, HUB.lon + dx]], 15); }
+      else fit(pts, 13);
+    }
   }
 
   /* ---------- 땡처리 ---------- */
@@ -519,6 +584,7 @@
       else if (k === "horn") { const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out); [0, 0.2].forEach((st) => [415, 523].forEach((f) => { const o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + st); g.gain.exponentialRampToValueAtTime(0.07, t + st + 0.015); g.gain.setValueAtTime(0.07, t + st + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + st + 0.16); o.connect(g); g.connect(lp); o.start(t + st); o.stop(t + st + 0.2); })); }
       else if (k === "chime") [[1046.5, 0], [1318.5, 0.11], [1568, 0.22], [2093, 0.33]].forEach(([f, st]) => tone("sine", f, 0, st, 1.2, 0.11));
       else if (k === "tick") tone("sine", 1500, 0, 0, 0.03, 0.05);
+      else if (k === "ting") { tone("sine", 1760, 0, 0, 0.18, 0.07); tone("sine", 2637, 0, 0.07, 0.28, 0.05); }
       else { tone("sine", 880, 0, 0, 0.2, 0.11); tone("sine", 1174.7, 0, 0.11, 0.32, 0.11); }
     } catch (e) {}
   }
