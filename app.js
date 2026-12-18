@@ -305,7 +305,7 @@
     const gs = mySlots().map(groupAt), g = gs.find((x) => x.t === S.slot) || gs[0], solo = soloFare(ME, S.t), cheapest = gs.reduce((a, b) => (b.mine < a.mine ? b : a));
     const wait = g.t - S.t, step = S.joined ? 3 : S.rstep || 1, an = S.rAnim; S.rAnim = false;
     let k = 0; const R = () => (an ? ` rise" style="animation-delay:${80 + 70 * k++}ms` : "");
-    const bar = `<div class="stp${R()}"><i class="on"></i><i${step > 1 ? ' class="on"' : ""}></i><i${step > 2 ? ' class="on"' : ""}></i></div>`;
+    const bar = `<div class="stp stpb${R()}"><i class="on"></i><i${step > 1 ? ' class="on"' : ""}></i><i${step > 2 ? ' class="on"' : ""}></i></div>`;
     const mates = (cls) => g.ord.filter((p) => p !== ME).map((p) => {
       const i = g.grp.indexOf(p);
       return `<button class="row mate ${cls}${R()}" data-id="${p.id}"><span class="av"><img src="img/e/${p.av}.png" alt=""></span>
