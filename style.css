@@ -1011,3 +1011,7 @@ body.dark .btn.p{background:#3182F6}body.dark .btn.p:hover{background:#4593FC}
 .sndT{left:auto;right:14px;bottom:30px}
 @media (max-width:900px){.sndT{right:auto;left:12px;bottom:auto;top:calc(12px + env(safe-area-inset-top));height:32px;font-size:14px}}
 .ob.op ~ .sndT,.ob.op + .sndT{z-index:9001}
+/* 소리 버튼은 은근하게: 회색, 반투명 */
+.sndT{background:rgba(255,255,255,.07);color:rgba(154,163,175,.75);box-shadow:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);transition:color .2s,background .2s}
+.sndT:hover{background:rgba(255,255,255,.14);color:#D1D5DB}
+.sndT.off{background:rgba(255,255,255,.07);color:rgba(154,163,175,.75)}
