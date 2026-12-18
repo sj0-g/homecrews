@@ -745,7 +745,7 @@
           if (!m.length) return done();
           const a2 = $("#opT"); if (a2) a2.textContent = F(S.t); pg(2, 4500); say("h3"); sfx("whoosh"); m.forEach((_, k) => at((0.5 + k * 0.35) * 1000, () => sfx("tick")));
           const rows = m.map((it, k) => `<div class="hv-r" style="--d:${(0.5 + k * 0.35).toFixed(2)}s"><div class="ics"><img src="img/e/${it.ic}.png" alt=""></div><div class="nm"><b>${esc(it.shop)}</b><span>도보 ${it.walk}분 · ${esc(it.title)}</span></div><div class="pr"><s>${won(it.was)}</s><b>${won(it.price)}</b></div></div>`).join("");
-          S0.innerHTML = `<div class="hv hkC"><div class="hk-k2">출발까지 ${dur(g.t - S.t)}</div><div class="hv-h">근처에서 머물 곳</div><div class="hv-rows">${rows}</div>
+          S0.innerHTML = `<div class="hv hkC"><div class="hk-k2">출발까지 ${dur(g.t - S.t)}</div><div class="hv-h">근처에서 머물다 오세요</div><div class="hv-rows">${rows}</div>
             <div class="hv-sum" style="animation-delay:${(0.8 + m.length * 0.35).toFixed(2)}s">걸어서 <b>2~4분</b>, 출발 전에 끝나는 곳만</div></div>`;
           at((0.85 + m.length * 0.35) * 1000, () => { shake(); sfx("coin"); });
           // 4) 슬로건
