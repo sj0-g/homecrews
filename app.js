@@ -28,7 +28,7 @@
   let HUB = HUBS[0];
   const hubOf = (n) => HUBS.find((h) => h.area === n && h.area === "홍대입구") || { area: n, name: n + "역 동승 거점", short: n + "역", lat: eng.st[n].lat, lon: eng.st[n].lon };
   const seoulSt = () => Object.keys((D.night && D.night.stations) || {}).filter((n) => eng.st[n]).sort((a, b) => a.localeCompare(b, "ko"));
-  const ME = { id: "me", name: "새벽토끼", av: "a_rabbit", age: "20대 중반", sex: "여성", home: "잠실", from: T(1, 20), to: T(2, 40), rides: 7, score: 4.8,
+  const ME = { id: "me", name: "새벽토끼", av: "a_rabbit", age: "20대 중반", sex: "여성", home: "수원", from: T(1, 20), to: T(2, 40), rides: 7, score: 4.8,
     reviews: [["시간 약속을 잘 지켜요", 5], ["정산이 깔끔해요", 4], ["조용히 가요", 3]] };
   let RIDERS = [
     { id: "r1", name: "퇴근길야옹", av: "a_cat", age: "20대 후반", sex: "여성", home: "잠실새내", from: T(0, 50), to: T(1, 20), rides: 23, score: 4.9, reviews: [["시간 약속을 잘 지켜요", 18], ["조용히 가요", 12], ["내릴 곳을 미리 말해 줘요", 7]] },
@@ -803,12 +803,14 @@
   Promise.all([getJ("data/net.json"), getJ("data/nbus.json"), getJ("data/night.json").catch(() => null), getJ("data/shops.json").catch(() => null)]).then(([net, nbus, night, shops]) => {
     D.shops = shops;
     Engine = window.SeoulEngine; eng = new Engine(net, nbus, null); D.night = night;
+    const q0 = new URLSearchParams(location.search); if (q0.get("home") && eng.st[q0.get("home")]) ME.home = q0.get("home");
+    RIDERS = genRiders(HUB, ME.home);   // 기본 예시: 홍대입구 → 수원(혼자면 5만 원대, 같이 타면 1만 6천 원대)
     initMap(); S.slot = pickDefault(); on("#meB", () => profile(ME));
     const q = new URLSearchParams(location.search);
     if (q.get("tab")) S.tab = q.get("tab");
     tabs();
     sndBtn(); if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "1") gate(); else hook(); }
-    window.TT = { pushShow, pushFeed, S, go, render, groupAt, profile, rideSim, itemSheet, tour, hook, landing, get ITEMS() { return ITEMS; }, get RIDERS() { return RIDERS; }, ME, map: () => map };
+    window.TT = { setHome: (h) => { ME.home = h; RIDERS = genRiders(HUB, h); gCache = {}; S.slot = pickDefault(); const g = groupAt(S.slot); return [h, g.mySolo, g.mine, g.grp.length, F(g.t), g.grp.map((p) => p.home).join("/")]; }, pushShow, pushFeed, S, go, render, groupAt, profile, rideSim, itemSheet, tour, hook, landing, get ITEMS() { return ITEMS; }, get RIDERS() { return RIDERS; }, ME, map: () => map };
   });
   document.addEventListener("click", (e) => {
     if (!e.target.closest("#grab")) return;
