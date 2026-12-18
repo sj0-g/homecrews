@@ -29,15 +29,15 @@
   const hubOf = (n) => HUBS.find((h) => h.area === n && h.area === "홍대입구") || { area: n, name: n + "역 동승 거점", short: n + "역", lat: eng.st[n].lat, lon: eng.st[n].lon };
   const seoulSt = () => Object.keys((D.night && D.night.stations) || {}).filter((n) => eng.st[n]).sort((a, b) => a.localeCompare(b, "ko"));
   const ME = { id: "me", name: "새벽토끼", av: "a_rabbit", age: "20대 중반", sex: "여성", home: "수원", from: T(1, 20), to: T(2, 40), rides: 7, score: 4.8,
-    reviews: [["시간 약속을 잘 지켜요", 5], ["정산이 깔끔해요", 4], ["조용히 가요", 3]] };
+    reviews: [["시간 약속을 잘 지켜요", 5], ["먼저 와서 기다려요", 4], ["조용히 가요", 3]] };
   let RIDERS = [
     { id: "r1", name: "퇴근길야옹", av: "a_cat", age: "20대 후반", sex: "여성", home: "잠실새내", from: T(0, 50), to: T(1, 20), rides: 23, score: 4.9, reviews: [["시간 약속을 잘 지켜요", 18], ["조용히 가요", 12], ["내릴 곳을 미리 말해 줘요", 7]] },
-    { id: "r2", name: "여우비", av: "a_fox", age: "20대 초반", sex: "여성", home: "강남", from: T(0, 30), to: T(1, 10), rides: 9, score: 4.7, reviews: [["정산이 깔끔해요", 6], ["친절해요", 5], ["시간 약속을 잘 지켜요", 4]] },
-    { id: "r3", name: "호랑이한잔", av: "a_tiger", age: "30대 초반", sex: "여성", home: "삼성", from: T(1, 50), to: T(2, 40), rides: 41, score: 5.0, reviews: [["시간 약속을 잘 지켜요", 33], ["정산이 깔끔해요", 21], ["조용히 가요", 16]] },
+    { id: "r2", name: "여우비", av: "a_fox", age: "20대 초반", sex: "여성", home: "강남", from: T(0, 30), to: T(1, 10), rides: 9, score: 4.7, reviews: [["먼저 와서 기다려요", 6], ["친절해요", 5], ["시간 약속을 잘 지켜요", 4]] },
+    { id: "r3", name: "호랑이한잔", av: "a_tiger", age: "30대 초반", sex: "여성", home: "삼성", from: T(1, 50), to: T(2, 40), rides: 41, score: 5.0, reviews: [["시간 약속을 잘 지켜요", 33], ["먼저 와서 기다려요", 21], ["조용히 가요", 16]] },
     { id: "r4", name: "새벽곰", av: "a_bear", age: "20대 중반", sex: "여성", home: "천호", from: T(2, 0), to: T(3, 0), rides: 15, score: 4.8, reviews: [["친절해요", 10], ["내릴 곳을 미리 말해 줘요", 8], ["시간 약속을 잘 지켜요", 7]] },
     { id: "r5", name: "멍뭉산책", av: "a_dog", age: "20대 초반", sex: "여성", home: "신림", from: T(0, 30), to: T(1, 30), rides: 4, score: 4.6, reviews: [["친절해요", 3]] },
     { id: "r6", name: "판다막차", av: "a_panda", age: "30대 중반", sex: "여성", home: "노원", from: T(1, 0), to: T(2, 0), rides: 28, score: 4.9, reviews: [["조용히 가요", 19], ["시간 약속을 잘 지켜요", 14]] },
-    { id: "r7", name: "코알라기운", av: "a_koala", age: "20대 후반", sex: "여성", home: "성수", from: T(1, 20), to: T(2, 30), rides: 12, score: 4.7, reviews: [["정산이 깔끔해요", 8], ["친절해요", 6]] },
+    { id: "r7", name: "코알라기운", av: "a_koala", age: "20대 후반", sex: "여성", home: "성수", from: T(1, 20), to: T(2, 30), rides: 12, score: 4.7, reviews: [["먼저 와서 기다려요", 8], ["친절해요", 6]] },
   ];
   const MEN_WAITING = 9;   // 같은 시간 남성 대기자(따로 묶음)
   const SLOTS = [T(1, 30), T(1, 50), T(2, 10)];
@@ -305,11 +305,11 @@
         <div class="cmp2${R()}"><div class="c1"><div class="fs"><span class="av"><img src="img/e/${ME.av}.png" alt=""></span></div><span>혼자 타면</span><b>${won(solo)}</b></div>
           <div class="c2"><div class="fs">${g.ord.map((p, j) => `<span class="av pop" style="animation-delay:${(an ? 500 : 0) + j * 260}ms"><img src="img/e/${p.av}.png" alt=""></span>`).join("")}</div><span>${g.grp.length}명이 같이 타면 1인</span><b>${won(g.mine)}</b>${save > 0 ? `<small>${won(save)} 덜 내요</small>` : ""}</div></div>
         ${g.grp.length > 1 ? `<div class="sec${R()}">같이 탈 크루<small>누르면 프로필</small></div>${mates("")}` : ""}
-        <p class="rnote${R()}">모두 본인 인증 · 내리는 곳은 역 단위로만 공개 · 내릴 때마다 보호자에게 알림</p>`;
+        <p class="rnote${R()}"><b>정산은 홈크루즈가</b> · 내릴 때 각자 몫만 자동 결제, 서로 돈 보낼 일 없어요<br>모두 본인 인증 · 내리는 곳은 역 단위로만 공개 · 내릴 때마다 보호자에게 알림</p>`;
       cta(g.grp.length > 1 ? `<button class="btn p" id="join">이 크루로 신청 · ${won(g.mine)}</button>` : `<button class="btn p" id="rPrev2">다른 시각 고르기</button>`);
     } else {
       const m = matchItems(g.t);
-      body.innerHTML = `${bar}<div class="qh${R()}"><div class="ey">${F(g.t)} 동승 신청함 · 1인 ${won(myFare(g))}</div><div class="h1">출발까지 ${dur(wait)},<br>근처에서 놀다 오세요</div><p class="lead">출발 10분 전에 알려 드려요.</p></div>
+      body.innerHTML = `${bar}<div class="qh${R()}"><div class="ey">${F(g.t)} 동승 신청함 · 1인 ${won(myFare(g))}</div><div class="h1">출발까지 ${dur(wait)},<br>근처에서 놀다 오세요</div><p class="lead">출발 10분 전에 알려 드려요. 요금은 내릴 때 자동으로 결제돼요.</p></div>
         <div class="crew${R()}">${g.ord.map((p) => `<span class="av"><img src="img/e/${p.av}.png" alt=""></span>`).join("")}<b>${g.grp.length}명 · ${esc(HUB.short || HUB.area)} 거점</b></div>
         ${m.length ? `<div class="sec${R()}">출발 전에 끝나는 곳<small>${m.length}곳</small></div>${divPick(m, 3).map((it) => `<button class="row mt${R()}" data-id="${it.id}"><span class="dph sm" style="background-image:url(${phOf(it, 0)})"></span><div class="nm"><b>${esc(it.shop)}</b><span>${esc(it.sub)} · 도보 ${it.walk}분</span></div><div class="tm"><b>${won(it.price)}</b><span><s>${won(it.was)}</s></span></div></button>`).join("")}` : ""}`;
       cta(`<button class="btn" id="cancel" style="flex:0 0 32%">신청 취소</button><button class="btn p" id="toDeal">머물 곳 더 보기</button>`);
@@ -442,7 +442,7 @@
 
   /* ---------- 프로필 ---------- */
   const STARS = (v) => `<span class="stars" style="--v:${(v / 5) * 100}%" aria-label="별점 ${v.toFixed(1)}"></span>`;
-  const NOTES = { "시간 약속을 잘 지켜요": "거점에 먼저 와서 기다려 주셨어요. 덕분에 바로 출발했어요.", "조용히 가요": "피곤한 밤이었는데 조용히 가서 편했어요.", "정산이 깔끔해요": "내리기 전에 정산 확인하고 바로 보내 주셨어요.",
+  const NOTES = { "시간 약속을 잘 지켜요": "거점에 먼저 와서 기다려 주셨어요. 덕분에 바로 출발했어요.", "조용히 가요": "피곤한 밤이었는데 조용히 가서 편했어요.", "먼저 와서 기다려요": "거점에 먼저 와서 기다려 주셨어요.",
     "친절해요": "짐 내리는 걸 도와주셨어요. 다음에도 같이 타고 싶어요.", "내릴 곳을 미리 말해 줘요": "내릴 곳을 미리 기사님께 말해 둬서 매끄러웠어요." };
   function profile(p) {
     if (!p) return;
