@@ -208,7 +208,7 @@
   /* ---------- 실시간: 반경 안의 귀가 요청과 파티 ---------- */
   const AVS = ["a_panda", "a_fox", "a_cat", "a_dog", "a_bear", "a_koala", "a_tiger", "a_rabbit"];
   const LV = { on: false, timer: 0, n: 23, dots: [], parties: [], k: 0, circ: null };
-  const lvDirs = () => { const c = (eng.names || []).filter((n) => eng.st[n] && Engine.km(HUB, eng.st[n]) > 4 && Engine.km(HUB, eng.st[n]) < 16); return c.length ? c : [ME.home]; };
+  const lvDirs = () => [ME.home].concat(RIDERS.map((r) => r.home)).filter((n, i, a) => eng.st[n] && a.indexOf(n) === i);   // 같은 방향끼리만
   function lvParty() {
     const ds = lvDirs(); let home, t, n = 2 + (LV.k % 2), tries = 0;
     do { home = tries === 0 && LV.k % 4 === 0 ? ME.home : ds[(LV.k * 7 + 3 + tries * 11) % ds.length]; t = SLOTS[(LV.k + 1 + tries) % SLOTS.length]; tries++; }
@@ -287,7 +287,7 @@
     }).join("");
     if (step === 1) {
       body.innerHTML = `${bar}<div class="qh${R()}"><div class="ey">${esc(HUB.name)} · ${esc(ME.home)} 방향</div><div class="h1">몇 시에 출발할까요?</div><p class="lead">지금 혼자 타면 <b>${won(solo)}</b>이에요.</p></div>
-        <div class="live${R()}"><div class="lv-hd"><i class="lvdot"></i><span>실시간 · 반경 800m에서 <b id="lvN">${LV.n}</b>명이 귀가 요청 중</span></div><div class="lv-feed" id="lvFeed"></div>
+        <div class="live${R()}"><div class="lv-hd"><i class="lvdot"></i><span>${esc(ME.home)} 방향 파티 · 실시간</span></div><div class="lv-feed" id="lvFeed"></div>
           <button class="lv-now" id="rNow">지금 바로 매칭</button></div>
         ${gs.map((x) => `<button class="opt slot2${x.t === g.t ? " on" : ""}${R()}" data-t="${x.t}"><div class="sl"><b>${F(x.t)}</b><span>${dur(x.t - S.t)} 뒤 · ${x.grp.length > 1 ? x.grp.length + "명" : "아직 혼자"}</span></div>
           <div class="sr">${x === cheapest && x.grp.length > 1 ? '<span class="tag g">가장 싸요</span>' : ""}<em>1인 ${won(x.mine)}</em></div></button>`).join("")}
@@ -674,7 +674,7 @@
     const S0 = $("#opS");
     // 1) 지금 혼자 타면
     pg(0, 3200);
-    S0.innerHTML = `<div class="hv hkA">${taxiArt([null, { av: ME.av }, null])}<div class="hk-k2">지금 혼자 택시 타면</div><div class="hk-big bad">${won(solo)}</div><div class="hk-s2">${esc(HUB.area)}에서 ${esc(ME.home)}까지, 심야 할증 40%</div></div>`;
+    S0.innerHTML = `<div class="hv hkA">${taxiArt([null, { av: ME.av }, null])}<div class="hk-k2">혼자 택시 타고 집에 가면</div><div class="hk-big bad">${won(solo)}</div><div class="hk-s2">${esc(HUB.area)}에서 ${esc(ME.home)}까지, 심야 할증 40%</div></div>`;
     say("h1"); at(450, () => sfx("horn"));
     at(1350, () => { shake(); sfx("bonk"); });
     // 2) 시계가 출발 시각으로, 같이 타면
