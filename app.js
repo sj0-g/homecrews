@@ -217,7 +217,7 @@
     const ds = lvDirs(); let home, t, n = 2 + (LV.k % 2), tries = 0;
     do { home = tries === 0 && LV.k % 4 === 0 ? ME.home : ds[(LV.k * 7 + 3 + tries * 11) % ds.length]; t = SLOTS[(LV.k + 1 + tries) % SLOTS.length]; tries++; }
     while (tries < 12 && LV.parties.some((x) => x.home === home && x.t === t));
-    const solo = Engine.taxiFare(eng.road(HUB, eng.st[home]).km, t, 0).fare, per = Math.round((solo * 1.18) / n / 10) * 10;
+    const solo = Engine.taxiFare(eng.road(HUB, eng.st[home]).km, t, 0).fare, per = Math.round((solo * (1.02 + 0.06 * ((LV.k * 37) % 10) / 10)) / n / 10) * 10;
     const avs = []; for (let i = 0; i < n; i++) avs.push(AVS[(LV.k * 3 + i * 5) % AVS.length]);
     return { id: "p" + LV.k++, home, n, t, per, avs, save: solo - per, born: Date.now() };
   }
@@ -236,13 +236,14 @@
   }
   function lvFeed(pop) {
     const box = $("#lvFeed"); if (!box) return;
-    const P = LV.parties.slice().sort((a, b) => b.save - a.save).slice(0, 4), prev = LV.order || [];
+    const P = LV.parties.slice().sort((a, b) => a.per - b.per || a.t - b.t).slice(0, 4), prev = LV.order || [];
     LV.order = P.map((x) => x.id);
     const up = (x, i) => { const j = prev.indexOf(x.id); return j > i ? '<i class="up">▲' + (j - i) + "</i>" : ""; };
     const old = {}; $$(".lv-it", box).forEach((e) => (old[e.dataset.id] = e.getBoundingClientRect().top));   // 순위 이동 애니메이션(FLIP)
     box.innerHTML = P.map((x, i) => `<div class="lv-it${pop && x === LV.last ? " new" : ""}" data-id="${x.id}"><span class="avs">${x.avs.map((a) => `<img src="img/e/${a}.png" alt="">`).join("")}</span>
       <div class="tx"><b>${up(x, i)}${esc(x.home)} 방향 ${x.n}명 파티</b><span>${F(x.t)} 출발 · 1인 ${won(x.per)}</span></div>${i === 0 ? '<em class="rk">추천</em>' : `<em>${Date.now() - x.born < 4000 ? "방금" : Math.max(1, Math.round((Date.now() - x.born) / 20000)) + "분 전"}</em>`}</div>`).join("");
     const nEl = $("#lvN"); if (nEl) nEl.textContent = LV.n;
+    $$(".lv-it", box).forEach((e) => (e.onclick = () => lvJoin(LV.parties.find((x) => x.id === e.dataset.id))));
     let moved = 0;
     $$(".lv-it", box).forEach((e) => {
       const o = old[e.dataset.id]; if (o == null) return; const d = o - e.getBoundingClientRect().top; if (Math.abs(d) < 2) return;
@@ -251,6 +252,18 @@
       setTimeout(() => { e.style.zIndex = ""; }, 900);
     });
     if (moved && !pop) sfx("whoosh");
+  }
+  function lvJoin(x) {   // 실시간 목록의 파티 카드를 눌러 그 파티에 바로 합류
+    if (!x || S.joined) return;
+    const e = $$(".lv-it").find((el) => el.dataset.id === x.id); if (e) e.classList.add("pick");
+    sfx("whoosh");
+    setTimeout(() => {
+      const slots = mySlots(); S.slot = slots.reduce((b, t) => (Math.abs(t - x.t) < Math.abs(b - x.t) ? t : b), slots[0]);
+      lvMatch(); sfx("coin");
+      const g = groupAt(S.slot);
+      toast("파티에 들어갔어요", `${g.grp.length}명이 같이 타요 · ${F(g.t)} 출발 · 내 몫 ${won(g.mine)}`);
+      S.rstep = 2; S.rAnim = true; render(false); $("#body").scrollTop = 0;
+    }, 650);
   }
   function liveTick() {
     if (!map || S.tab !== "ride" || S.joined || (S.rstep || 1) > 1) return;

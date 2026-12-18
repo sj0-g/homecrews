@@ -1065,3 +1065,5 @@ body.dark .btn.p{background:#3182F6}body.dark .btn.p:hover{background:#4593FC}
 
 .lv-it{position:relative;will-change:transform}
 
+
+.lv-it{cursor:pointer;transition:background .15s}.lv-it:hover{background:#2A2E36}.lv-it.pick{background:#2F3A4E;outline:2px solid #3182F6;outline-offset:-2px}
