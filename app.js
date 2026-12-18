@@ -28,16 +28,16 @@
   let HUB = HUBS[0];
   const hubOf = (n) => HUBS.find((h) => h.area === n && h.area === "홍대입구") || { area: n, name: n + "역 동승 거점", short: n + "역", lat: eng.st[n].lat, lon: eng.st[n].lon };
   const seoulSt = () => Object.keys((D.night && D.night.stations) || {}).filter((n) => eng.st[n]).sort((a, b) => a.localeCompare(b, "ko"));
-  const ME = { id: "me", name: "새벽토끼", av: "a_rabbit", age: "20대 중반", sex: "여성", home: "수원", from: T(1, 20), to: T(2, 40), rides: 7, score: 4.8,
+  const ME = { id: "me", name: "새벽토끼", av: "a_rabbit", age: "20대", sex: "여성", home: "수원", from: T(1, 20), to: T(2, 40), rides: 7, score: 4.8,
     reviews: [["시간 약속을 잘 지켜요", 5], ["먼저 와서 기다려요", 4], ["조용히 가요", 3]] };
   let RIDERS = [
-    { id: "r1", name: "퇴근길야옹", av: "a_cat", age: "20대 후반", sex: "여성", home: "잠실새내", from: T(0, 50), to: T(1, 20), rides: 23, score: 4.9, reviews: [["시간 약속을 잘 지켜요", 18], ["조용히 가요", 12], ["내릴 곳을 미리 말해 줘요", 7]] },
-    { id: "r2", name: "여우비", av: "a_fox", age: "20대 초반", sex: "여성", home: "강남", from: T(0, 30), to: T(1, 10), rides: 9, score: 4.7, reviews: [["먼저 와서 기다려요", 6], ["친절해요", 5], ["시간 약속을 잘 지켜요", 4]] },
-    { id: "r3", name: "호랑이한잔", av: "a_tiger", age: "30대 초반", sex: "여성", home: "삼성", from: T(1, 50), to: T(2, 40), rides: 41, score: 5.0, reviews: [["시간 약속을 잘 지켜요", 33], ["먼저 와서 기다려요", 21], ["조용히 가요", 16]] },
-    { id: "r4", name: "새벽곰", av: "a_bear", age: "20대 중반", sex: "여성", home: "천호", from: T(2, 0), to: T(3, 0), rides: 15, score: 4.8, reviews: [["친절해요", 10], ["내릴 곳을 미리 말해 줘요", 8], ["시간 약속을 잘 지켜요", 7]] },
-    { id: "r5", name: "멍뭉산책", av: "a_dog", age: "20대 초반", sex: "여성", home: "신림", from: T(0, 30), to: T(1, 30), rides: 4, score: 4.6, reviews: [["친절해요", 3]] },
-    { id: "r6", name: "판다막차", av: "a_panda", age: "30대 중반", sex: "여성", home: "노원", from: T(1, 0), to: T(2, 0), rides: 28, score: 4.9, reviews: [["조용히 가요", 19], ["시간 약속을 잘 지켜요", 14]] },
-    { id: "r7", name: "코알라기운", av: "a_koala", age: "20대 후반", sex: "여성", home: "성수", from: T(1, 20), to: T(2, 30), rides: 12, score: 4.7, reviews: [["먼저 와서 기다려요", 8], ["친절해요", 6]] },
+    { id: "r1", name: "퇴근길야옹", av: "a_cat", age: "20대", sex: "여성", home: "잠실새내", from: T(0, 50), to: T(1, 20), rides: 23, score: 4.9, reviews: [["시간 약속을 잘 지켜요", 18], ["조용히 가요", 12], ["내릴 곳을 미리 말해 줘요", 7]] },
+    { id: "r2", name: "여우비", av: "a_fox", age: "20대", sex: "여성", home: "강남", from: T(0, 30), to: T(1, 10), rides: 9, score: 4.7, reviews: [["먼저 와서 기다려요", 6], ["친절해요", 5], ["시간 약속을 잘 지켜요", 4]] },
+    { id: "r3", name: "호랑이한잔", av: "a_tiger", age: "30대", sex: "여성", home: "삼성", from: T(1, 50), to: T(2, 40), rides: 41, score: 5.0, reviews: [["시간 약속을 잘 지켜요", 33], ["먼저 와서 기다려요", 21], ["조용히 가요", 16]] },
+    { id: "r4", name: "새벽곰", av: "a_bear", age: "20대", sex: "여성", home: "천호", from: T(2, 0), to: T(3, 0), rides: 15, score: 4.8, reviews: [["친절해요", 10], ["내릴 곳을 미리 말해 줘요", 8], ["시간 약속을 잘 지켜요", 7]] },
+    { id: "r5", name: "멍뭉산책", av: "a_dog", age: "20대", sex: "여성", home: "신림", from: T(0, 30), to: T(1, 30), rides: 4, score: 4.6, reviews: [["친절해요", 3]] },
+    { id: "r6", name: "판다막차", av: "a_panda", age: "30대", sex: "여성", home: "노원", from: T(1, 0), to: T(2, 0), rides: 28, score: 4.9, reviews: [["조용히 가요", 19], ["시간 약속을 잘 지켜요", 14]] },
+    { id: "r7", name: "코알라기운", av: "a_koala", age: "20대", sex: "여성", home: "성수", from: T(1, 20), to: T(2, 30), rides: 12, score: 4.7, reviews: [["먼저 와서 기다려요", 8], ["친절해요", 6]] },
   ];
   const MEN_WAITING = 9;   // 같은 시간 남성 대기자(따로 묶음)
   const SLOTS = [T(1, 30), T(1, 50), T(2, 10)];
@@ -309,7 +309,7 @@
     const mates = (cls) => g.ord.filter((p) => p !== ME).map((p) => {
       const i = g.grp.indexOf(p);
       return `<button class="row mate ${cls}${R()}" data-id="${p.id}"><span class="av"><img src="img/e/${p.av}.png" alt=""></span>
-        <div class="nm"><b>${esc(p.name)}<small>${esc(p.age)}</small></b><span>${esc(p.home)}에서 내려요 · ★ ${p.score.toFixed(1)}</span></div>
+        <div class="nm"><b>${esc(p.name)}<small>${esc(p.age)} ${esc(p.sex)}</small></b><span>${esc(p.home)}에서 내려요 · ★ ${p.score.toFixed(1)}</span></div>
         <div class="tm"><b>${won(g.pay[i])}</b><span>동승 ${p.rides}회</span></div></button>`;
     }).join("");
     if (step === 1) {
@@ -329,7 +329,7 @@
           <div class="c2"><div class="fs">${g.ord.map((p, j) => `<span class="av pop" style="animation-delay:${(an ? 500 : 0) + j * 260}ms"><img src="img/e/${p.av}.png" alt=""></span>`).join("")}</div><span>${g.grp.length}명이 같이 타면 1인</span><b>${won(g.mine)}</b>${save > 0 ? `<small>${won(save)} 덜 내요</small>` : ""}</div></div>
         ${g.grp.length > 1 ? `<div class="sec${R()}">같이 탈 크루<small>누르면 프로필</small></div>${mates("")}` : ""}
         <p class="rnote${R()}"><b>정산은 홈크루즈가</b> · 내릴 때 각자 몫만 자동 결제, 서로 돈 보낼 일 없어요<br>모두 본인 인증 · 내리는 곳은 역 단위로만 공개 · 내릴 때마다 보호자에게 알림</p>`;
-      cta(g.grp.length > 1 ? `<button class="btn p" id="join">이 크루로 신청 · ${won(g.mine)}</button>` : `<button class="btn p" id="rPrev2">다른 시각 고르기</button>`);
+      cta(g.grp.length > 1 ? `<button class="btn" id="rPrev3" style="flex:0 0 28%">이전</button><button class="btn p" id="join">이 크루로 신청 · ${won(g.mine)}</button>` : `<button class="btn p" id="rPrev2">다른 시각 고르기</button>`);
     } else {
       const m = matchItems(g.t);
       body.innerHTML = `${bar}<div class="qh${R()}"><div class="ey">${F(g.t)} 동승 신청함 · 1인 ${won(myFare(g))}</div><div class="h1">출발까지 ${dur(wait)},<br>근처에서 놀다 오세요</div><p class="lead">출발 10분 전에 알려 드려요. 요금은 내릴 때 자동으로 결제돼요.</p></div>
@@ -341,7 +341,7 @@
     $$(".mate", body).forEach((b) => b.addEventListener("click", () => profile(RIDERS.find((r) => r.id === b.dataset.id))));
     $$(".mt", body).forEach((b) => b.addEventListener("click", () => itemSheet(allItems().find((x) => x.id === b.dataset.id))));
     const toStep = (n) => { S.rstep = n; S.rAnim = true; render(false); $("#body").scrollTop = 0; };
-    on("#rNext", () => toStep(2)); on("#rPrev", () => toStep(1)); on("#rPrev2", () => toStep(1));
+    on("#rNext", () => toStep(2)); on("#rPrev", () => toStep(1)); on("#rPrev2", () => toStep(1)); on("#rPrev3", () => toStep(1));
     on("#rNow", () => {
       const b = $("#rNow"); if (!b || b.disabled) return; b.disabled = true; b.innerHTML = '<span class="spin"></span>같은 방향 찾는 중'; sfx("whoosh");
       for (let i = 0; i < 3; i++) setTimeout(() => { lvDot(); sfx("ting"); }, 300 + i * 450);
@@ -472,7 +472,7 @@
     const mine = p === ME, tot = p.reviews.reduce((a, r) => a + r[1], 0), n = Math.max(3, Math.round(p.rides * 0.8));
     const dist = [5, 4, 3, 2, 1].map((k) => { const r = p.score >= 4.95 ? [1, 0, 0, 0, 0] : p.score >= 4.85 ? [0.88, 0.1, 0.02, 0, 0] : p.score >= 4.75 ? [0.8, 0.15, 0.05, 0, 0] : [0.7, 0.22, 0.06, 0.02, 0]; return [k, Math.round(n * r[5 - k])]; });
     const recent = p.reviews.slice(0, 3).map((r, k) => ({ tag: r[0], txt: NOTES[r[0]] || r[0], star: k === 2 && p.score < 4.9 ? 4 : 5, when: ["12월 13일", "12월 6일", "11월 29일"][k], dir: ["잠실 방면", "강남 방면", "성수 방면"][(k + p.rides) % 3] }));
-    modal(`<div class="prof"><span class="pav"><img src="img/e/${p.av}.png" alt=""></span><div><b>${esc(p.name)}${mine ? "<small>내 프로필</small>" : ""}</b><span>${esc(p.age)} · ${esc(p.sex)} · 동승 ${p.rides}회</span></div></div>
+    modal(`<div class="prof"><span class="pav"><img src="img/e/${p.av}.png" alt=""></span><div><b>${esc(p.name)}${mine ? "<small>내 프로필</small>" : ""}</b><span>${esc(p.age)} ${esc(p.sex)} · 동승 ${p.rides}회</span></div></div>
       <div class="badges"><span class="ok">본인 인증</span><span>노쇼 0회</span></div>
       <div class="score"><div><b>${p.score.toFixed(1)}</b>${STARS(p.score)}<span>후기 ${n}개</span></div><div class="dist">${dist.map(([k, c]) => `<div><span>${k}점</span><i><u style="width:${n ? Math.round((c / n) * 100) : 0}%"></u></i><em>${c}</em></div>`).join("")}</div></div>
       <div class="sec" style="margin-top:22px">이런 점이 좋았어요<small>${tot}명</small></div>
@@ -514,7 +514,7 @@
     const out = [], slots = mySlots();
     const g = groupAt(S.slot != null ? S.slot : slots[slots.length - 1]);
     const mate = g.grp.filter((p) => p !== ME).slice(-1)[0];
-    if (mate) out.push({ av: mate.av, tag: "새 매칭", t: `${esc(mate.name)}님이 ${F(g.t)} 동승에 들어왔어요`, s: `${mate.age} · ${esc(mate.home)} 방향 · 1인 ${won(g.mine)}`, act: () => { go("ride"); profile(mate); } });
+    if (mate) out.push({ av: mate.av, tag: "새 매칭", t: `${esc(mate.name)}님이 ${F(g.t)} 동승에 들어왔어요`, s: `${mate.age} ${mate.sex} · ${esc(mate.home)} 방향 · 1인 ${won(g.mine)}`, act: () => { go("ride"); profile(mate); } });
     const ads = ITEMS.filter((x) => !x.late);
     if (ads[0]) out.push({ ic: ads[0].ic, tag: "광고", t: `${esc(ads[0].shop)} · ${esc(ads[0].sub)}`, s: `도보 ${ads[0].walk}분 · ${won(ads[0].price)} <s>${won(ads[0].was)}</s>`, act: () => { go("deal"); itemSheet(ads[0]); } });
     const g2 = slots.map(groupAt).filter((x) => x.t !== g.t && x.grp.length > 1).slice(-1)[0];
