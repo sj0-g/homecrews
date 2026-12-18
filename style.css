@@ -1077,3 +1077,12 @@ body.dark .btn.p{background:#3182F6}body.dark .btn.p:hover{background:#4593FC}
   .grab i{width:44px;height:5px;margin:10px auto 0}
   .ph,.tabs{touch-action:none}
 }
+
+/* 혼자: 폭포수 눈물, 같이: 살짝 펄쩍 */
+.tx-t{fill:none;stroke:#8FD3FF;stroke-width:7;stroke-linecap:round;opacity:.55}
+.tx-t2{fill:none;stroke:#E8F7FF;stroke-width:4;stroke-linecap:round;stroke-dasharray:7 9;animation:txTear .45s linear infinite}
+@keyframes txTear{to{stroke-dashoffset:-32}}
+@keyframes txHop{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
+.hkB .tx-p:not(.pop){transform-box:fill-box;transform-origin:50% 100%;animation:txHop .55s 1.3s ease-in-out infinite}
+.hkB .tx-p.pop{animation:txPop2 .5s var(--d) cubic-bezier(.2,1.6,.4,1) both,txHop .55s calc(var(--d) + .7s) ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.tx-t2,.hkB .tx-p{animation:none!important}}

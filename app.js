@@ -670,7 +670,8 @@
     const X = [152, 237, 322], Z = 106;
     const W = ['<path d="M124 104 L138 44 Q141 32 152 32 H198 V104 Z"/>', '<rect x="206" y="32" width="62" height="72"/>', '<path d="M276 32 H314 Q322 32 326 41 L350 104 H276 Z"/>'];
     const face = (k) => { const p = seats[k]; if (!p) return "";
-      return `<image class="tx-p${p.pop ? " pop" : ""}" style="--d:${p.d || 0}s" href="img/e/${p.av}.png" x="${X[k] - Z / 2}" y="${112 - Z}" width="${Z}" height="${Z}"/>`; };
+      return `<image class="tx-p${p.pop ? " pop" : ""}" style="--d:${p.d || 0}s" href="img/e/${p.av}.png" x="${X[k] - Z / 2}" y="${112 - Z}" width="${Z}" height="${Z}"/>${p.cry ? tears(X[k]) : ""}`; };
+    const tears = (cx) => [[-11, -15], [11, 15]].map(([a, b]) => `<path class="tx-t" d="M${cx + a} 68 Q${cx + a + b * 0.15} 86 ${cx + b} 108"/><path class="tx-t2" d="M${cx + a} 68 Q${cx + a + b * 0.15} 86 ${cx + b} 108"/>`).join("");
     const burst = (k) => { const p = seats[k]; if (!p || !p.pop) return ""; const cx = X[k], cy = 62;
       const rays = [0, 60, 120, 180, 240, 300].map((a) => `<line x1="${cx}" y1="${cy - 44}" x2="${cx}" y2="${cy - 58}" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
       return `<g class="tx-b" style="--d:${p.d}s"><circle cx="${cx}" cy="${cy}" r="40"/>${rays}</g>`; };
@@ -723,7 +724,7 @@
     const S0 = $("#opS");
     // 1) 지금 혼자 타면
     pg(0, 3200);
-    S0.innerHTML = `<div class="hv hkA">${taxiArt([null, { av: ME.av }, null])}<div class="hk-k2">혼자 택시 타고 집에 가면</div><div class="hk-big bad">${won(solo)}</div><div class="hk-s2">${esc(HUB.area)}에서 ${esc(ME.home)}까지, 심야 할증 40%</div></div>`;
+    S0.innerHTML = `<div class="hv hkA">${taxiArt([null, { av: ME.av, cry: true }, null])}<div class="hk-k2">혼자 택시 타고 집에 가면</div><div class="hk-big bad">${won(solo)}</div><div class="hk-s2">${esc(HUB.area)}에서 ${esc(ME.home)}까지, 심야 할증 40%</div></div>`;
     say("h1"); at(450, () => sfx("horn"));
     at(1350, () => { shake(); sfx("bonk"); });
     // 2) 시계가 출발 시각으로, 같이 타면
