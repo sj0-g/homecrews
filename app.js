@@ -672,6 +672,8 @@
     const face = (k) => { const p = seats[k]; if (!p) return "";
       return `<image class="tx-p${p.pop ? " pop" : ""}" style="--d:${p.d || 0}s" href="img/e/${p.av}.png" x="${X[k] - Z / 2}" y="${112 - Z}" width="${Z}" height="${Z}"/>${p.cry ? tears(X[k]) : ""}`; };
     const tears = (cx) => [[-13, -17], [13, 17]].map(([a, b]) => `<path class="tx-t" d="M${cx + a - 2} 86 L${cx + a + 2} 86 L${cx + b + 8} 110 L${cx + b - 8} 110 Z"/><path class="tx-t2" d="M${cx + a} 88 L${cx + b} 110"/>`).join("");
+    const confetti = () => { const C = ["#FFD43B", "#FF8FA3", "#8FD3FF", "#B5F07A", "#FFFFFF"];
+      return `<g class="tx-cf">${[[70, 40], [110, 8], [170, -6], [250, -8], [312, 6], [356, 38], [92, 70], [338, 72], [210, -14], [140, 22], [286, 20]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 4 : 5.5}" fill="${C[i % 5]}" style="--cd:${(1.4 + (i % 4) * 0.22).toFixed(2)}s"/>`).join("")}</g>`; };
     const burst = (k) => { const p = seats[k]; if (!p || !p.pop) return ""; const cx = X[k], cy = 62;
       const rays = [0, 60, 120, 180, 240, 300].map((a) => `<line x1="${cx}" y1="${cy - 44}" x2="${cx}" y2="${cy - 58}" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
       return `<g class="tx-b" style="--d:${p.d}s"><circle cx="${cx}" cy="${cy}" r="40"/>${rays}</g>`; };
@@ -688,7 +690,7 @@
       <rect x="390" y="120" width="16" height="14" rx="5" fill="#FFF3C4"/><rect x="16" y="120" width="12" height="14" rx="5" fill="#FF5A66"/>
       <circle cx="102" cy="170" r="28" fill="#20232B"/><circle cx="102" cy="170" r="11" fill="#9AA3B2"/>
       <circle cx="322" cy="170" r="28" fill="#20232B"/><circle cx="322" cy="170" r="11" fill="#9AA3B2"/>
-      ${burst(0)}${burst(1)}${burst(2)}</svg>`;
+      ${burst(0)}${burst(1)}${burst(2)}${seats.some((p) => p && p.pop) ? confetti() : ""}</svg>`;
   }
   // 첫 화면: 한 번 눌러야 브라우저가 소리를 허락하므로, 소리 켜고 시작이 기본
   function gate() {
