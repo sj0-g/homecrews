@@ -1091,3 +1091,4 @@ body.dark .btn.p{background:#3182F6}body.dark .btn.p:hover{background:#4593FC}
 @media (prefers-reduced-motion:reduce){.tx-cf circle{animation:none!important}}
 .stpb{display:flex!important;width:100%;align-self:stretch;gap:6px;margin:0 0 22px!important;padding:0!important;background:none!important;cursor:default}
 .stpb i{flex:1 1 0;min-width:0;height:4px;border-radius:4px;background:var(--g100)}.stpb i.on{background:var(--blue)}
+.tour-stop{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translateX(-50%);height:48px;padding:0 22px;border:0;border-radius:24px;background:rgba(40,44,52,.92);color:#fff;font:inherit;font-size:15px;font-weight:700;cursor:pointer;z-index:5;box-shadow:0 6px 20px rgba(0,0,0,.4)}
