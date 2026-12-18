@@ -217,7 +217,8 @@
     const ds = lvDirs(); let home, t, n = 2 + (LV.k % 2), tries = 0;
     do { home = tries === 0 && LV.k % 4 === 0 ? ME.home : ds[(LV.k * 7 + 3 + tries * 11) % ds.length]; t = SLOTS[(LV.k + 1 + tries) % SLOTS.length]; tries++; }
     while (tries < 12 && LV.parties.some((x) => x.home === home && x.t === t));
-    const solo = Engine.taxiFare(eng.road(HUB, eng.st[home]).km, t, 0).fare, per = Math.round((solo * (1.02 + 0.06 * ((LV.k * 37) % 10) / 10)) / n / 10) * 10;
+    const solo = Engine.taxiFare(eng.road(HUB, eng.st[home]).km, t, 0).fare; let per = Math.round((solo * (1.02 + 0.06 * ((LV.k * 37) % 10) / 10)) / n / 10) * 10;
+    if (home === ME.home) { try { const g = groupAt(t); if (g && g.mine) { per = g.mine; n = g.grp.length; } } catch (e) {} }   // 내 방향 파티는 상세 화면 요금과 같게
     const avs = []; for (let i = 0; i < n; i++) avs.push(AVS[(LV.k * 3 + i * 5) % AVS.length]);
     return { id: "p" + LV.k++, home, n, t, per, avs, save: solo - per, born: Date.now() };
   }
