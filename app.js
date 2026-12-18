@@ -479,14 +479,17 @@
     if (bgm.paused) bgm.play().then(() => bgVol(narr && !narr.paused ? BG_LO : BG_HI)).catch(() => {});
   }
   function bgmOff() { if (bgm) bgm.pause(); }
-  ["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, () => bgmOn(), { passive: true }));
+  ["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, (e) => {
+    if (sndBlocked && !isMuted() && !(e.target && e.target.closest && e.target.closest("#opSnd"))) { sndBlocked = false; AC(); const b = $("#opSnd"); if (b) { b.textContent = "소리 끄기"; b.classList.remove("pulse"); } if (lastK) say(lastK); }
+    bgmOn();
+  }, { passive: true, capture: true }));
   function say(k) {
     if (narr) { fadeOut(narr); narr = null; }
     lastK = k; if (!k || isMuted()) { bgVol(BG_HI); return; }
     bgmOn(); bgVol(BG_LO);
     const a = narr = new Audio("audio/" + k + ".mp3"); a.volume = 0.82;
     a.addEventListener("ended", () => { if (narr === a) bgVol(BG_HI); });
-    a.play().catch(() => { sndBlocked = true; const b = $("#opSnd"); if (b) b.textContent = "소리 켜기"; });
+    a.play().catch(() => { sndBlocked = true; const b = $("#opSnd"); if (b) { b.textContent = "소리 켜기"; b.classList.add("pulse"); } });
   }
   function sfx(kind) {
     if (isMuted()) return; const c = AC(); if (!c) return;
@@ -730,7 +733,7 @@
     const q = new URLSearchParams(location.search);
     if (q.get("tab")) S.tab = q.get("tab");
     tabs();
-    if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "0") hook(); else gate(); }
+    if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "1") gate(); else hook(); }
     window.TT = { pushShow, pushFeed, S, go, render, groupAt, profile, rideSim, itemSheet, tour, hook, landing, get ITEMS() { return ITEMS; }, get RIDERS() { return RIDERS; }, ME, map: () => map };
   });
   document.addEventListener("click", (e) => {
