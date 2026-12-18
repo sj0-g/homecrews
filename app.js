@@ -633,7 +633,7 @@
   const tPre = (tab, step) => () => { $("#modal").hidden = true; S.joined = false; S.rstep = step || 1; S.rAnim = false; if (S.tab !== tab) { S.tab = tab; tabs(); render(true); } else render(false); $("#body").scrollTop = 0; };
   const TOUR = [
     [".slot2.on", null, "출발 시각만 고르면 돼요", "시각마다 같이 탈 사람 수와 1인 요금이 달라요. 새벽 2시가 지나면 할증이 40%에서 20%로 내려가요.", tPre("ride", 1)],
-    [".cmp2", null, "혼자보다 얼마나 덜 내는지", "홈크루즈가 같은 방향 사람을 이어 주면, 혼자 탈 요금의 3분의 1 남짓만 내요.", tPre("ride", 2)],
+    [".cmp2", null, "혼자보다 얼마나 덜 내는지", "홈크루즈가 같은 방향 사람을 이어 주면, 혼자 탈 요금의 3분의 1도 안 내요.", tPre("ride", 2)],
     ["#modal .mb", null, "크루는 프로필과 후기로 확인해요", "같이 탈 사람을 누르면 나이대·본인 인증·노쇼 횟수와 별점 후기가 보여요.", () => { tPre("ride", 2)(); const g = groupAt(S.slot || mySlots()[0]), p = g.ord.find((x) => x !== ME); if (p) profile(p); }],
     [".feat", null, "출발 전까지 머물 곳", "출발 시각 전에 끝나고 걸어서 갈 수 있는 가게만, 혜택과 함께 보여 드려요.", tPre("deal")],
     ["#body .hero", null, "사장님은 남는 자리에 혜택을 걸어요", "출발을 기다리는 사람이 몇 명인지 보고, 남는 방과 테이블에 혜택을 올려요.", tPre("owner")],
