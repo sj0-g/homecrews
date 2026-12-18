@@ -567,6 +567,15 @@
       <circle cx="322" cy="170" r="28" fill="#20232B"/><circle cx="322" cy="170" r="11" fill="#9AA3B2"/>
       ${burst(0)}${burst(1)}${burst(2)}</svg>`;
   }
+  // 첫 화면: 한 번 눌러야 브라우저가 소리를 허락하므로, 소리 켜고 시작이 기본
+  function gate() {
+    let el = $("#ob"); if (!el) { el = document.createElement("div"); el.id = "ob"; document.body.appendChild(el); }
+    el.className = "ob op gate"; $("#intro").hidden = true; $("#panel").hidden = true;
+    el.innerHTML = `<div class="gt"><div class="gt-logo">${LOGO}<span>HomeCrews</span></div><div class="gt-t">밤새도록 노세요.<br>귀가는 <b>홈크루즈</b>가 책임질게요</div>
+      <button class="gt-go" id="gtGo">소리 켜고 시작하기</button><button class="gt-mute" id="gtMute">소리 없이 보기</button></div>`;
+    const go = (mute) => { try { localStorage.setItem("ttaeng-mute", mute ? "1" : "0"); } catch (e) {} if (!mute) { AC(); bgmOn(); sfx("pop"); } hook(); };
+    on("#gtGo", () => go(false)); on("#gtMute", () => go(true));
+  }
   function hook() {
     const run = ++opRun, alive = () => run === opRun && !!$("#opS");
     const at = (ms, fn) => setTimeout(() => { if (alive()) fn(); }, ms);
@@ -721,7 +730,7 @@
     const q = new URLSearchParams(location.search);
     if (q.get("tab")) S.tab = q.get("tab");
     tabs();
-    if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else hook(); }
+    if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "0") hook(); else gate(); }
     window.TT = { pushShow, pushFeed, S, go, render, groupAt, profile, rideSim, itemSheet, tour, hook, landing, get ITEMS() { return ITEMS; }, get RIDERS() { return RIDERS; }, ME, map: () => map };
   });
   document.addEventListener("click", (e) => {
