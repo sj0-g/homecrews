@@ -200,7 +200,7 @@
   function drawItems(list) {
     LY.items.clearLayers();
     list.forEach((it) => {
-      L.marker([HUB.lat + it.dlat, HUB.lon + it.dlon], { icon: L.divIcon({ className: "", html: `<div class="ipin${S.plan.some((x) => x.id === it.id) ? " on" : ""}"><img src="img/e/${it.ic}.png" alt=""><b>${won(it.price)}</b></div>`, iconSize: [0, 0] }) })
+      L.marker([HUB.lat + it.dlat, HUB.lon + it.dlon], { icon: L.divIcon({ className: "", html: `<div class="ipin${S.plan.some((x) => x.id === it.id) ? " on" : ""}"><img src="img/e/${it.ic}.png" alt=""></div>`, iconSize: [0, 0] }) })
         .on("click", () => itemSheet(it)).addTo(LY.items);
     });
   }
@@ -240,7 +240,7 @@
     const nEl = $("#lvN"); if (nEl) nEl.textContent = LV.n;
   }
   function liveTick() {
-    if (!map || S.tab !== "ride") return;
+    if (!map || S.tab !== "ride" || S.joined || (S.rstep || 1) > 1) return;
     lvDot(); LV.n = Math.max(15, Math.min(48, LV.n + (Math.random() < 0.65 ? 1 : -1)));
     if (LV.k % 2 === 0 && $("#lvFeed")) { LV.last = lvParty(); LV.parties.push(LV.last); if (LV.parties.length > 8) LV.parties.shift(); lvFeed(true); sfx("ting"); }
     else {   // 기존 파티에 한 명이 더 붙으면 1인 요금이 내려가고 순위가 바뀐다
@@ -268,6 +268,7 @@
   function render(move) {
     $("#hmeta").textContent = `${HUB.area} · 지금 ${F(S.t)}`;
     const body = $("#body");
+    if (S.tab !== "ride" || S.joined || (S.rstep || 1) > 1) { if (LY.live) LY.live.clearLayers(); LV.circ = null; LV.dots = []; }
     if (S.tab === "ride") renderRide(body, move);
     else if (S.tab === "deal") renderDeal(body, move);
     else renderOwner(body, move);
