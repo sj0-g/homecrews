@@ -468,19 +468,33 @@
   const isMuted = () => localStorage.getItem("ttaeng-mute") === "1";
   let narr = null, lastK = null, sndBlocked = false;
   const AC = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; };
-  const fadeOut = (a) => { const v0 = a.volume, t0 = performance.now(); (function f(now) { const r = Math.min(1, (now - t0) / 350); a.volume = Math.max(0, v0 * (1 - r)); if (r < 1) requestAnimationFrame(f); else a.pause(); })(t0); };
+  const fadeOut = (a) => { const v0 = a.volume, t0 = performance.now(); (function f(now) { const r = Math.max(0, Math.min(1, (now - t0) / 350)); a.volume = Math.max(0, Math.min(1, v0 * (1 - r))); if (r < 1) requestAnimationFrame(f); else a.pause(); })(t0); };
   // 배경음악: 잔잔하게 반복, 내레이션 중엔 낮춘다
   let bgm = null, bgT = 0;
   const BG_HI = 0.16, BG_LO = 0.06;
-  function bgVol(v) { if (!bgm) return; cancelAnimationFrame(bgT); const v0 = bgm.volume, t0 = performance.now(); (function f(now) { const r = Math.min(1, (now - t0) / 600); bgm.volume = v0 + (v - v0) * r; if (r < 1) bgT = requestAnimationFrame(f); })(t0); }
+  function bgVol(v) { if (!bgm) return; cancelAnimationFrame(bgT); const v0 = bgm.volume, t0 = performance.now(); (function f(now) { const r = Math.max(0, Math.min(1, (now - t0) / 600)); bgm.volume = Math.max(0, Math.min(1, v0 + (v - v0) * r)); if (r < 1) bgT = requestAnimationFrame(f); })(t0); }
   function bgmOn() {
     if (isMuted()) return;
     if (!bgm) { bgm = new Audio("audio/bgm.mp3"); bgm.loop = true; bgm.volume = 0; }
     if (bgm.paused) bgm.play().then(() => bgVol(narr && !narr.paused ? BG_LO : BG_HI)).catch(() => {});
   }
   function bgmOff() { if (bgm) bgm.pause(); }
+  const SPK_ON = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
+  const SPK_OFF = '<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M16.5 9.5l5 5M21.5 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+  function sndBtn() {
+    let b = $("#sndT");
+    if (!b) { b = document.createElement("button"); b.id = "sndT"; b.className = "sndT"; document.body.appendChild(b); b.addEventListener("click", sndToggle); }
+    const off = isMuted() || sndBlocked;
+    b.innerHTML = (off ? SPK_OFF : SPK_ON) + "<span>" + (off ? "소리 켜기" : "소리 끄기") + "</span>"; b.classList.toggle("off", off);
+  }
+  function sndToggle() {
+    if (sndBlocked && !isMuted()) { sndBlocked = false; AC(); bgmOn(); if (lastK) say(lastK); return sndBtn(); }
+    const v = !isMuted(); try { localStorage.setItem("ttaeng-mute", v ? "1" : "0"); } catch (e) {}
+    if (v) { const k = lastK; say(null); lastK = k; bgmOff(); } else { AC(); bgmOn(); if (lastK && $("#opS")) say(lastK); }
+    sndBtn();
+  }
   ["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, (e) => {
-    if (sndBlocked && !isMuted() && !(e.target && e.target.closest && e.target.closest("#opSnd"))) { sndBlocked = false; AC(); const b = $("#opSnd"); if (b) { b.textContent = "소리 끄기"; b.classList.remove("pulse"); } if (lastK) say(lastK); }
+    if (sndBlocked && !isMuted() && !(e.target && e.target.closest && e.target.closest("#sndT"))) { sndBlocked = false; AC(); if (lastK) say(lastK); sndBtn(); }
     bgmOn();
   }, { passive: true, capture: true }));
   function say(k) {
@@ -489,7 +503,7 @@
     bgmOn(); bgVol(BG_LO);
     const a = narr = new Audio("audio/" + k + ".mp3"); a.volume = 0.82;
     a.addEventListener("ended", () => { if (narr === a) bgVol(BG_HI); });
-    a.play().catch(() => { sndBlocked = true; const b = $("#opSnd"); if (b) { b.textContent = "소리 켜기"; b.classList.add("pulse"); } });
+    a.play().catch(() => { sndBlocked = true; sndBtn(); });
   }
   function sfx(kind) {
     if (isMuted()) return; const c = AC(); if (!c) return;
@@ -587,16 +601,11 @@
     el.className = "ob op"; $("#intro").hidden = true; $("#panel").hidden = true;
     const muted = () => localStorage.getItem("ttaeng-mute") === "1";
     el.innerHTML = `<div class="hk-pg">${"<i></i>".repeat(3)}</div><div class="hk"><div class="hk-clock"><span>금요일 밤 · ${esc(HUB.area)}</span><b id="opT">${F(S.t)}</b></div><div class="hk-stage" id="opS"></div></div>
-      <div class="ob-ctl"><button class="ob-skip2" id="opSnd">${muted() ? "소리 켜기" : "소리 끄기"}</button><button class="ob-skip2" id="opSkip">바로 시작하기</button></div>`;
+      <div class="ob-ctl"><button class="ob-skip2" id="opSkip">바로 시작하기</button></div>`;
     const pg = (n, ms) => $$(".hk-pg i", el).forEach((e, k) => { e.className = ""; void e.offsetWidth; e.style.setProperty("--ms", ms + "ms"); e.className = k < n ? "full" : k === n ? "run" : ""; });
     const shake = () => { const h = $(".hk", el); if (!h) return; h.classList.remove("shk"); void h.offsetWidth; h.classList.add("shk"); };
     const done = () => { opRun++; say(null); el.remove(); landing(); };
     on("#opSkip", done);
-    on("#opSnd", () => {
-      if (sndBlocked && !muted()) { sndBlocked = false; AC(); say(lastK); $("#opSnd").textContent = "소리 끄기"; return; }
-      const v = !muted(); try { localStorage.setItem("ttaeng-mute", v ? "1" : "0"); } catch (e) {} $("#opSnd").textContent = v ? "소리 켜기" : "소리 끄기";
-      if (v) { const k = lastK; say(null); lastK = k; bgmOff(); } else { AC(); bgmOn(); say(lastK); }
-    });
     const S0 = $("#opS");
     // 1) 지금 혼자 타면
     pg(0, 3200);
@@ -733,7 +742,7 @@
     const q = new URLSearchParams(location.search);
     if (q.get("tab")) S.tab = q.get("tab");
     tabs();
-    if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "1") gate(); else hook(); }
+    sndBtn(); if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "1") gate(); else hook(); }
     window.TT = { pushShow, pushFeed, S, go, render, groupAt, profile, rideSim, itemSheet, tour, hook, landing, get ITEMS() { return ITEMS; }, get RIDERS() { return RIDERS; }, ME, map: () => map };
   });
   document.addEventListener("click", (e) => {
