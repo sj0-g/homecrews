@@ -530,7 +530,7 @@
   }
   let ac = null;
   // 소리: 내레이션은 mp3, 효과음은 직접 합성(저작권 걱정 없음)
-  const isMuted = () => localStorage.getItem("ttaeng-mute") === "1";
+  const isMuted = () => window.__mute === true;
   let narr = null, lastK = null, sndBlocked = false;
   const AC = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; };
   const fadeOut = (a) => { const v0 = a.volume, t0 = performance.now(); (function f(now) { const r = Math.max(0, Math.min(1, (now - t0) / 350)); a.volume = Math.max(0, Math.min(1, v0 * (1 - r))); if (r < 1) requestAnimationFrame(f); else a.pause(); })(t0); };
@@ -549,12 +549,11 @@
   function sndBtn() {
     let b = $("#sndT");
     if (!b) { b = document.createElement("button"); b.id = "sndT"; b.className = "sndT"; document.body.appendChild(b); b.addEventListener("click", sndToggle); }
-    const off = isMuted() || sndBlocked;
+    const off = isMuted();   // 기본은 늘 소리 켜짐(자동 재생이 막혀도 첫 터치에 바로 이어 남)
     b.innerHTML = (off ? SPK_OFF : SPK_ON) + "<span>" + (off ? "소리 켜기" : "소리 끄기") + "</span>"; b.classList.toggle("off", off);
   }
   function sndToggle() {
-    if (sndBlocked && !isMuted()) { sndBlocked = false; AC(); bgmOn(); if (lastK) say(lastK); return sndBtn(); }
-    const v = !isMuted(); try { localStorage.setItem("ttaeng-mute", v ? "1" : "0"); } catch (e) {}
+    const v = !isMuted(); window.__mute = !!(v); sndBlocked = false;
     if (v) { const k = lastK; say(null); lastK = k; bgmOff(); } else { AC(); bgmOn(); if (lastK && $("#opS")) say(lastK); }
     sndBtn();
   }
@@ -655,7 +654,7 @@
     el.className = "ob op gate"; $("#intro").hidden = true; $("#panel").hidden = true;
     el.innerHTML = `<div class="gt"><div class="gt-logo">${LOGO}<span>HomeCrews</span></div><div class="gt-t">밤새도록 노세요.<br>귀가는 <b>홈크루즈</b>가 책임질게요</div>
       <button class="gt-go" id="gtGo">소리 켜고 시작하기</button><button class="gt-mute" id="gtMute">소리 없이 보기</button></div>`;
-    const go = (mute) => { try { localStorage.setItem("ttaeng-mute", mute ? "1" : "0"); } catch (e) {} if (!mute) { AC(); bgmOn(); sfx("pop"); } hook(); };
+    const go = (mute) => { window.__mute = !!(mute); if (!mute) { AC(); bgmOn(); sfx("pop"); } hook(); };
     on("#gtGo", () => go(false)); on("#gtMute", () => go(true));
   }
   function hook() {
@@ -664,7 +663,7 @@
     const g = groupAt(pickDefault()), solo = soloFare(ME, S.t), m = divPick(matchItems(g.t).concat(allItems().filter((x) => !x.late && x.walk <= 15)), 3);
     let el = $("#ob"); if (!el) { el = document.createElement("div"); el.id = "ob"; document.body.appendChild(el); }
     el.className = "ob op"; $("#intro").hidden = true; $("#panel").hidden = true;
-    const muted = () => localStorage.getItem("ttaeng-mute") === "1";
+    const muted = () => window.__mute === true;
     el.innerHTML = `<div class="hk-pg">${"<i></i>".repeat(3)}</div><div class="hk"><div class="hk-clock"><span>금요일 밤 · ${esc(HUB.area)}</span><b id="opT">${F(S.t)}</b></div><div class="hk-stage" id="opS"></div></div>
       <div class="ob-ctl"><button class="ob-skip2" id="opSkip">바로 시작하기</button></div>`;
     const pg = (n, ms) => $$(".hk-pg i", el).forEach((e, k) => { e.className = ""; void e.offsetWidth; e.style.setProperty("--ms", ms + "ms"); e.className = k < n ? "full" : k === n ? "run" : ""; });
