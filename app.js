@@ -736,7 +736,7 @@
         const ppl = taxiArt([sv(oth[0], 0), { av: ME.av }, sv(oth[1], 1)]);
         oth.slice(0, 2).forEach((p, k) => at((0.3 + k * 0.3) * 1000 + 120, () => sfx("pop")));
         const dP = 0.3 + (g.grp.length - 1) * 0.3 + 0.35;
-        S0.innerHTML = `<div class="hv hkB"><div class="hk-k2">홈크루즈가 이어 준 ${g.grp.length - 1}명과 타면</div><div class="op-tx">${ppl}</div>
+        S0.innerHTML = `<div class="hv hkB"><div class="hk-k2"><span style="color:#FFD43B">홈크루즈</span>가 이어 준 ${g.grp.length - 1}명과 타면</div><div class="op-tx">${ppl}</div>
           <div class="hv-pr"><s style="animation-delay:${dP.toFixed(2)}s">${won(solo)}</s><b class="hk-big good" style="animation-delay:${(dP + 0.2).toFixed(2)}s">${won(g.mine)}</b></div>
           <div class="hk-s2" style="animation-delay:${(dP + 0.8).toFixed(2)}s">새벽 2시부터 심야 할증이 절반으로 내려가요</div></div>`;
         at((dP + 0.3) * 1000, () => { shake(); sfx("coin"); });
