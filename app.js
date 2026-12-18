@@ -247,9 +247,8 @@
     $$(".lv-it", box).forEach((e) => {
       const o = old[e.dataset.id]; if (o == null) return; const d = o - e.getBoundingClientRect().top; if (Math.abs(d) < 2) return;
       moved++; e.style.transition = "none"; e.style.transform = `translateY(${d}px)`; e.style.zIndex = d > 0 ? 2 : 1;
-      if (d > 0) e.classList.add("rise");
       requestAnimationFrame(() => requestAnimationFrame(() => { e.style.transition = "transform .55s cubic-bezier(.2,.9,.25,1.15)"; e.style.transform = ""; }));
-      setTimeout(() => { e.classList.remove("rise"); e.style.zIndex = ""; }, 900);
+      setTimeout(() => { e.style.zIndex = ""; }, 900);
     });
     if (moved && !pop) sfx("whoosh");
   }
