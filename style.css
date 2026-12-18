@@ -1067,3 +1067,13 @@ body.dark .btn.p{background:#3182F6}body.dark .btn.p:hover{background:#4593FC}
 
 
 .lv-it{cursor:pointer;transition:background .15s}.lv-it:hover{background:#2A2E36}.lv-it.pick{background:#2F3A4E;outline:2px solid #3182F6;outline-offset:-2px}
+
+/* 모바일 아래 창 끌기 + 어두운 색 고정(브라우저 강제 다크모드가 색을 바꾸지 않게) */
+:root{color-scheme:dark}
+@media (max-width:900px){
+  .panel{height:56dvh}
+  .panel.full{height:calc(100dvh - 84px)}
+  .grab{height:28px;touch-action:none;cursor:grab}
+  .grab i{width:44px;height:5px;margin:10px auto 0}
+  .ph,.tabs{touch-action:none}
+}

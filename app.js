@@ -861,9 +861,27 @@
     sndBtn(); if (q.get("intro") === "0") render(true); else { render(false); if (q.get("hook") === "0") landing(); else if (q.get("gate") === "1") gate(); else hookReady(); }
     window.TT = { setHome: (h) => { ME.home = h; RIDERS = genRiders(HUB, h); gCache = {}; S.slot = pickDefault(); const g = groupAt(S.slot); return [h, g.mySolo, g.mine, g.grp.length, F(g.t), g.grp.map((p) => p.home).join("/")]; }, pushShow, pushFeed, S, go, render, groupAt, profile, rideSim, itemSheet, tour, hook, landing, get ITEMS() { return ITEMS; }, get RIDERS() { return RIDERS; }, ME, map: () => map };
   });
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest("#grab")) return;
-    const p = $("#panel");
-    if (p.classList.contains("peek")) p.classList.remove("peek"); else if (p.classList.contains("full")) { p.classList.remove("full"); p.classList.add("peek"); } else p.classList.add("full");
-  });
+  // 모바일 아래 창: 손잡이·머리를 끌어 올리고 내림(놓으면 가까운 높이로 붙음), 손잡이 탭은 단계 전환
+  (() => {
+    const p = $("#panel"); let d = null, moved = false;
+    const mob = () => innerWidth <= 900;
+    const snap = (h) => { const H = innerHeight, lv = [150, H * 0.56, H - 84]; let b = 0; lv.forEach((v, i) => { if (Math.abs(v - h) < Math.abs(lv[b] - h)) b = i; }); p.style.height = ""; p.classList.toggle("peek", b === 0); p.classList.toggle("full", b === 2); };
+    p.addEventListener("pointerdown", (e) => {
+      if (!mob() || !e.target.closest("#grab, .ph, .tabs") || (e.target.closest("button") && !e.target.closest("#grab"))) return;
+      d = { y: e.clientY, h: p.getBoundingClientRect().height, id: e.pointerId }; moved = false;
+    });
+    addEventListener("pointermove", (e) => {
+      if (!d || e.pointerId !== d.id) return;
+      const dy = d.y - e.clientY; if (!moved && Math.abs(dy) < 6) return;
+      if (!moved) { moved = true; p.style.transition = "none"; }
+      p.style.height = Math.max(110, Math.min(innerHeight - 60, d.h + dy)) + "px"; e.preventDefault();
+    }, { passive: false });
+    const up = () => { if (!d) return; if (moved) { p.style.transition = ""; snap(p.getBoundingClientRect().height); } d = null; };
+    addEventListener("pointerup", up); addEventListener("pointercancel", up);
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("#grab")) return;
+      if (moved) { moved = false; return; }
+      if (p.classList.contains("peek")) p.classList.remove("peek"); else if (p.classList.contains("full")) { p.classList.remove("full"); p.classList.add("peek"); } else p.classList.add("full");
+    });
+  })();
 })();
