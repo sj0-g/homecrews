@@ -571,8 +571,8 @@
     a.play().catch(() => { sndBlocked = true; sndBtn(); });
   }
   function sfx(kind) {
-    if (isMuted()) return; const c = AC(); if (!c) return;
     (window.__sfx = window.__sfx || []).push([performance.now(), kind || "ding"]);
+    if (isMuted()) return; const c = AC(); if (!c) return;
     try {
       const t = c.currentTime, out = c.createGain(), comp = c.createDynamicsCompressor(); out.gain.value = narr && !narr.paused ? 0.25 : 0.45; out.connect(comp); comp.connect(c.destination);
       const tone = (type, f0, f1, st, dur, vol) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + st); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + st + dur); g.gain.setValueAtTime(0.0001, t + st); g.gain.exponentialRampToValueAtTime(vol, t + st + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + st + dur); o.connect(g); g.connect(out); o.start(t + st); o.stop(t + st + dur + 0.05); };
