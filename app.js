@@ -148,7 +148,11 @@
     };
     while (grp.length < 3 && tryAdd());
     const rt = routeOf(grp), fare = Engine.taxiFare(rt.km, t, 0), sep = grp.map((p) => soloFare(p, t)), sum = sep.reduce((a, b) => a + b, 0);
-    const pay = grp.map((p, i) => Math.round((fare.fare * sep[i]) / sum / 10) * 10);
+    // 같이 탄 구간 요금은 그 구간에 타 있던 사람 수로 n분의 1, 혼자 남은 구간은 그 사람이 낸다
+    const fd = (km) => Engine.taxiFare(km, t, 0).fare, drops = rt.ord.map((p, k) => ({ p, at: rt.at[k] })).sort((x, y) => x.at - y.at);
+    const share = new Map(grp.map((p) => [p, 0])); let prev = 0;
+    drops.forEach((d, k) => { const seg = (k === drops.length - 1 ? fare.fare : fd(d.at)) - prev, on = drops.length - k; prev += seg; drops.slice(k).forEach((x) => share.set(x.p, share.get(x.p) + seg / on)); });
+    const pay = grp.map((p) => Math.round(share.get(p) / 10) * 10);
     return (gCache[t] = { t, grp, ord: rt.ord, km: rt.km, at: rt.at, total: fare.fare, tag: fare.tag, rate: fare.rate, sep, pay, mine: pay[0], mySolo: sep[0], arrive: t + 2 + (rt.at[rt.ord.indexOf(ME)] / 30) * 60 });
   }
   const mySlots = () => { const v = SLOTS.filter((t) => t >= ME.from && t <= ME.to); if (v.length >= 2) return v; const o = []; for (let m = Math.max(ME.from, S.t + 10); m <= ME.to && o.length < 3; m += 20) o.push(Math.ceil(m / 10) * 10); return o.length ? o : SLOTS; };
@@ -557,11 +561,21 @@
     if (v) { const k = lastK; say(null); lastK = k; bgmOff(); } else { AC(); bgmOn(); if (lastK && $("#opS")) say(lastK); }
     sndBtn();
   }
+  addEventListener("click", (e) => {
+    const b = e.target && e.target.closest && e.target.closest("button, .tabs a, [data-a]"); if (!b || b.id === "sndT" || b.disabled) return;
+    const c = " " + (b.className || "") + " ";
+    const k = / p | on |lv-now|gt-go|deal2|feat/.test(c) ? "tapP" : /chip|opt|slot|mate/.test(c) ? "tapC" : /ob-skip|bk|gt-mute/.test(c) || /^\s*(이전|취소|건너뛰기|닫기)/.test(b.textContent || "") ? "tapS" : "tapT";
+    sfx(k);
+  }, true);
   ["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, (e) => {
     if (sndBlocked && !isMuted() && !(e.target && e.target.closest && e.target.closest("#sndT"))) { sndBlocked = false; AC(); if (lastK) say(lastK); sndBtn(); }
     bgmOn();
   }, { passive: true, capture: true }));
   function say(k) {
+    if (narr && !narr.paused && k && isFinite(narr.duration) && narr.duration - narr.currentTime < 1.4) { const left = (narr.duration - narr.currentTime) * 1000; const me = narr; setTimeout(() => { if (narr === me) say0(k); }, left); lastK = k; return; }
+    say0(k);
+  }
+  function say0(k) {
     if (narr) { fadeOut(narr); narr = null; }
     lastK = k; if (!k || isMuted()) { bgVol(BG_HI); return; }
     bgmOn(); bgVol(BG_LO);
@@ -584,6 +598,10 @@
       else if (k === "horn") { const lp = c.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400; lp.connect(out); [0, 0.2].forEach((st) => [415, 523].forEach((f) => { const o = c.createOscillator(), g = c.createGain(); o.type = "triangle"; o.frequency.value = f; g.gain.setValueAtTime(0.0001, t + st); g.gain.exponentialRampToValueAtTime(0.07, t + st + 0.015); g.gain.setValueAtTime(0.07, t + st + 0.12); g.gain.exponentialRampToValueAtTime(0.0001, t + st + 0.16); o.connect(g); g.connect(lp); o.start(t + st); o.stop(t + st + 0.2); })); }
       else if (k === "chime") [[1046.5, 0], [1318.5, 0.11], [1568, 0.22], [2093, 0.33]].forEach(([f, st]) => tone("sine", f, 0, st, 1.2, 0.11));
       else if (k === "tick") tone("sine", 1500, 0, 0, 0.03, 0.05);
+      else if (k === "tapP") { tone("sine", 660, 0, 0, 0.06, 0.09); tone("sine", 990, 0, 0.055, 0.09, 0.08); }   // 주요 버튼: 위로 두 음
+      else if (k === "tapS") tone("sine", 520, 380, 0, 0.08, 0.08);                                             // 보조·취소: 아래로 한 음
+      else if (k === "tapC") tone("triangle", 1250, 0, 0, 0.045, 0.06);                                          // 칩·선택지: 짧고 높게
+      else if (k === "tapT") { tone("sine", 820, 0, 0, 0.05, 0.06); noise(0, 0.02, 3000, 5000, 0.03); }         // 탭·카드: 톡
       else if (k === "ting") { tone("sine", 1760, 0, 0, 0.18, 0.07); tone("sine", 2637, 0, 0.07, 0.28, 0.05); }
       else { tone("sine", 880, 0, 0, 0.2, 0.11); tone("sine", 1174.7, 0, 0.11, 0.32, 0.11); }
     } catch (e) {}
