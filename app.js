@@ -671,7 +671,7 @@
     const W = ['<path d="M124 104 L138 44 Q141 32 152 32 H198 V104 Z"/>', '<rect x="206" y="32" width="62" height="72"/>', '<path d="M276 32 H314 Q322 32 326 41 L350 104 H276 Z"/>'];
     const face = (k) => { const p = seats[k]; if (!p) return "";
       return `<image class="tx-p${p.pop ? " pop" : ""}" style="--d:${p.d || 0}s" href="img/e/${p.av}.png" x="${X[k] - Z / 2}" y="${112 - Z}" width="${Z}" height="${Z}"/>${p.cry ? tears(X[k]) : ""}`; };
-    const tears = (cx) => [[-11, -15], [11, 15]].map(([a, b]) => `<path class="tx-t" d="M${cx + a} 68 Q${cx + a + b * 0.15} 86 ${cx + b} 108"/><path class="tx-t2" d="M${cx + a} 68 Q${cx + a + b * 0.15} 86 ${cx + b} 108"/>`).join("");
+    const tears = (cx) => [[-13, -17], [13, 17]].map(([a, b]) => `<path class="tx-t" d="M${cx + a - 2} 86 L${cx + a + 2} 86 L${cx + b + 8} 110 L${cx + b - 8} 110 Z"/><path class="tx-t2" d="M${cx + a} 88 L${cx + b} 110"/>`).join("");
     const burst = (k) => { const p = seats[k]; if (!p || !p.pop) return ""; const cx = X[k], cy = 62;
       const rays = [0, 60, 120, 180, 240, 300].map((a) => `<line x1="${cx}" y1="${cy - 44}" x2="${cx}" y2="${cy - 58}" transform="rotate(${a} ${cx} ${cy})"/>`).join("");
       return `<g class="tx-b" style="--d:${p.d}s"><circle cx="${cx}" cy="${cy}" r="40"/>${rays}</g>`; };
