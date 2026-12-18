@@ -708,7 +708,7 @@
               t1.style.fontSize = fs(t1) * W / t1.offsetWidth + "px";
               const rest = lg.offsetWidth - b.offsetWidth; b.style.fontSize = fs(b) * (W - rest) / b.offsetWidth + "px";
             })();
-            say("h4"); at(700, () => { shake(); sfx("chime"); });
+            say("h4");   // 슬로건은 효과음·흔들림 없이 조용히
             at(4900, done);
           });
         });
