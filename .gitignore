@@ -3,3 +3,6 @@
 .vercel
 node_modules
 _logo.html
+
+.vercel
+.env*

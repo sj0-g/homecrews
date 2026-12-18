@@ -469,14 +469,28 @@
   let narr = null, lastK = null, sndBlocked = false;
   const AC = () => { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume(); } catch (e) {} return ac; };
   const fadeOut = (a) => { const v0 = a.volume, t0 = performance.now(); (function f(now) { const r = Math.min(1, (now - t0) / 350); a.volume = Math.max(0, v0 * (1 - r)); if (r < 1) requestAnimationFrame(f); else a.pause(); })(t0); };
+  // 배경음악: 잔잔하게 반복, 내레이션 중엔 낮춘다
+  let bgm = null, bgT = 0;
+  const BG_HI = 0.16, BG_LO = 0.06;
+  function bgVol(v) { if (!bgm) return; cancelAnimationFrame(bgT); const v0 = bgm.volume, t0 = performance.now(); (function f(now) { const r = Math.min(1, (now - t0) / 600); bgm.volume = v0 + (v - v0) * r; if (r < 1) bgT = requestAnimationFrame(f); })(t0); }
+  function bgmOn() {
+    if (isMuted()) return;
+    if (!bgm) { bgm = new Audio("audio/bgm.mp3"); bgm.loop = true; bgm.volume = 0; }
+    if (bgm.paused) bgm.play().then(() => bgVol(narr && !narr.paused ? BG_LO : BG_HI)).catch(() => {});
+  }
+  function bgmOff() { if (bgm) bgm.pause(); }
+  ["pointerdown", "keydown"].forEach((ev) => addEventListener(ev, () => bgmOn(), { passive: true }));
   function say(k) {
     if (narr) { fadeOut(narr); narr = null; }
-    lastK = k; if (!k || isMuted()) return;
-    narr = new Audio("audio/" + k + ".mp3"); narr.volume = 0.82;
-    narr.play().catch(() => { sndBlocked = true; const b = $("#opSnd"); if (b) b.textContent = "소리 켜기"; });
+    lastK = k; if (!k || isMuted()) { bgVol(BG_HI); return; }
+    bgmOn(); bgVol(BG_LO);
+    const a = narr = new Audio("audio/" + k + ".mp3"); a.volume = 0.82;
+    a.addEventListener("ended", () => { if (narr === a) bgVol(BG_HI); });
+    a.play().catch(() => { sndBlocked = true; const b = $("#opSnd"); if (b) b.textContent = "소리 켜기"; });
   }
   function sfx(kind) {
     if (isMuted()) return; const c = AC(); if (!c) return;
+    (window.__sfx = window.__sfx || []).push([performance.now(), kind || "ding"]);
     try {
       const t = c.currentTime, out = c.createGain(), comp = c.createDynamicsCompressor(); out.gain.value = narr && !narr.paused ? 0.25 : 0.45; out.connect(comp); comp.connect(c.destination);
       const tone = (type, f0, f1, st, dur, vol) => { const o = c.createOscillator(), g = c.createGain(); o.type = type; o.frequency.setValueAtTime(f0, t + st); if (f1) o.frequency.exponentialRampToValueAtTime(f1, t + st + dur); g.gain.setValueAtTime(0.0001, t + st); g.gain.exponentialRampToValueAtTime(vol, t + st + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + st + dur); o.connect(g); g.connect(out); o.start(t + st); o.stop(t + st + dur + 0.05); };
@@ -569,7 +583,7 @@
     on("#opSnd", () => {
       if (sndBlocked && !muted()) { sndBlocked = false; AC(); say(lastK); $("#opSnd").textContent = "소리 끄기"; return; }
       const v = !muted(); try { localStorage.setItem("ttaeng-mute", v ? "1" : "0"); } catch (e) {} $("#opSnd").textContent = v ? "소리 켜기" : "소리 끄기";
-      if (v) { const k = lastK; say(null); lastK = k; } else { AC(); say(lastK); }
+      if (v) { const k = lastK; say(null); lastK = k; bgmOff(); } else { AC(); bgmOn(); say(lastK); }
     });
     const S0 = $("#opS");
     // 1) 지금 혼자 타면
