@@ -671,7 +671,7 @@
     const W = ['<path d="M124 104 L138 44 Q141 32 152 32 H198 V104 Z"/>', '<rect x="206" y="32" width="62" height="72"/>', '<path d="M276 32 H314 Q322 32 326 41 L350 104 H276 Z"/>'];
     const face = (k) => { const p = seats[k]; if (!p) return "";
       return `<image class="tx-p${p.pop ? " pop" : ""}" style="--d:${p.d || 0}s" href="img/e/${p.av}.png" x="${X[k] - Z / 2}" y="${112 - Z}" width="${Z}" height="${Z}"/>${p.cry ? tears(X[k]) : ""}`; };
-    const tears = (cx) => [[-13, -17], [13, 17]].map(([a, b]) => `<path class="tx-t" d="M${cx + a - 2} 86 L${cx + a + 2} 86 L${cx + b + 8} 110 L${cx + b - 8} 110 Z"/><path class="tx-t2" d="M${cx + a} 88 L${cx + b} 110"/>`).join("");
+    const tears = (cx) => [[-13, -17], [13, 17]].map(([a, b]) => `<path class="tx-t" d="M${cx + a - 2} 76 L${cx + a + 2} 76 L${cx + b + 8} 110 L${cx + b - 8} 110 Z"/><path class="tx-t2" d="M${cx + a} 78 L${cx + b} 110"/>`).join("");
     const confetti = () => { const C = ["#FFD43B", "#FF8FA3", "#8FD3FF", "#B5F07A", "#FFFFFF"];
       return `<g class="tx-cf">${[[70, 40], [110, 8], [170, -6], [250, -8], [312, 6], [356, 38], [92, 70], [338, 72], [210, -14], [140, 22], [286, 20]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 4 : 5.5}" fill="${C[i % 5]}" style="--cd:${(1.4 + (i % 4) * 0.22).toFixed(2)}s"/>`).join("")}</g>`; };
     const burst = (k) => { const p = seats[k]; if (!p || !p.pop) return ""; const cx = X[k], cy = 62;
