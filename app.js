@@ -237,7 +237,7 @@
   }
   function lvFeed(pop) {
     const box = $("#lvFeed"); if (!box) return;
-    const P = LV.parties.slice().sort((a, b) => a.per - b.per || a.t - b.t).slice(0, 4), prev = LV.order || [];
+    const P = LV.parties.slice().sort((a, b) => (b.home === ME.home) - (a.home === ME.home) || a.per - b.per || a.t - b.t).slice(0, 4), prev = LV.order || [];
     LV.order = P.map((x) => x.id);
     const up = (x, i) => { const j = prev.indexOf(x.id); return j > i ? '<i class="up">▲' + (j - i) + "</i>" : ""; };
     const old = {}; $$(".lv-it", box).forEach((e) => (old[e.dataset.id] = e.getBoundingClientRect().top));   // 순위 이동 애니메이션(FLIP)
